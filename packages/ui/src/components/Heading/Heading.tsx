@@ -40,6 +40,9 @@ const defaultSizeForLevel: Record<HeadingLevel, HeadingSize> = {
  * Le niveau sémantique et la taille visuelle sont deux props distinctes :
  * coupler les deux pousse à sauter des niveaux pour obtenir la bonne taille,
  * ce qui casse la navigation par titres (WCAG 1.3.1).
+ *
+ * Graisse moyenne (500) par défaut : la hiérarchie tient à la taille et à la
+ * couleur, pas au gras. `bold` reste disponible pour une emphase forte.
  */
 export function Heading({ level, size, bold = false, className, ...rest }: HeadingProps) {
   const Component = `h${level}` as ElementType;
@@ -48,7 +51,7 @@ export function Heading({ level, size, bold = false, className, ...rest }: Headi
   return (
     <Component
       className={cx(
-        bold ? 'font-bold' : 'font-normal',
+        bold ? 'font-bold' : 'font-medium',
         'text-fg text-balance',
         sizeClass[resolvedSize],
         className,

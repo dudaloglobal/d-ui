@@ -212,7 +212,7 @@ export function TableFooter({ className, children, ...rest }: TableFooterProps) 
   const table = useTableContext('TableFooter');
   return (
     <TableContext.Provider value={{ ...table, section: 'foot' }}>
-      <tfoot {...rest} className={cx('border-border border-t font-medium', className)}>
+      <tfoot {...rest} className={cx('border-line border-t font-medium', className)}>
         {children}
       </tfoot>
     </TableContext.Provider>
@@ -261,13 +261,13 @@ export function TableHead({
       {...rest}
       scope={scope ?? (inHead ? 'col' : 'row')}
       className={cx(
-        'border-border text-fg',
-        inHead ? 'border-b font-medium' : 'border-border-subtle border-b',
+        'text-fg',
+        inHead ? 'bg-surface-header font-medium' : 'border-line-subtle border-b',
         tableCellSizeClass[size],
         alignClass[resolvedAlign],
         numeric && 'tabular-nums whitespace-nowrap',
         inHead && 'whitespace-nowrap',
-        stickyHeader && inHead && 'bg-bg sticky top-0 z-10',
+        stickyHeader && inHead && 'sticky top-0 z-10',
         className,
       )}
     />

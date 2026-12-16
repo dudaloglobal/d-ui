@@ -58,7 +58,7 @@ export type DialogProps = {
    * (LumApps `isLoading`).
    */
   processing?: boolean;
-  /** Bordure `border-border` autour du panneau. Défaut : sans bordure (LumApps). */
+  /** Bordure `border-line` autour du panneau. Défaut : sans bordure (LumApps). */
   bordered?: boolean;
   /** Arrondi des coins du panneau. Défaut : `lg`. */
   radius?: DialogRadius;
@@ -186,7 +186,7 @@ export function Dialog({
                   'bg-bg text-fg relative flex w-full flex-col shadow-[0_8px_32px_rgb(0_0_0/0.2)]',
                   'max-h-[calc(100dvh-2rem)] outline-none',
                   dialogRadiusClass[radius],
-                  bordered ? 'border border-border' : null,
+                  bordered ? 'border border-line' : null,
                   sizeClass[size],
                   reducedMotion ? null : 'd-ui-dialog-panel',
                   className,

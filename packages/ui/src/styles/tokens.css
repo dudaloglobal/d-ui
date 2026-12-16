@@ -1,21 +1,33 @@
 :root,
 [data-d-ui-theme='light'] {
   --d-ui-color-bg: #ffffff;
-  --d-ui-color-fg: #0f172a;
+  /* Fond de page, derrière les cartes et les surfaces. */
+  --d-ui-color-canvas: #fafafa;
+  --d-ui-color-fg: #27272a;
   /* Texte secondaire : hiérarchie visuelle, jamais en dessous de 4.5:1. */
-  --d-ui-color-fg-muted: #475569;
-  --d-ui-color-fg-disabled: #94a3b8;
+  --d-ui-color-fg-muted: #6b6b74;
+  --d-ui-color-fg-disabled: #a1a1aa;
   --d-ui-color-brand: #0f5c4c;
   --d-ui-color-brand-hover: #0c4a3e;
   --d-ui-color-on-brand: #ffffff;
-  --d-ui-color-surface-muted: #f1f5f9;
-  --d-ui-color-surface-hover: #e2e8f0;
-  --d-ui-color-field: rgba(15, 23, 42, 0.03);
-  --d-ui-color-field-hover: rgba(15, 23, 42, 0.12);
+  --d-ui-color-surface-muted: #f4f4f5;
+  --d-ui-color-surface-hover: #e4e4e7;
+  /* Aplat d'en-tête de tableau : plus de ligne foncée sous l'en-tête. */
+  --d-ui-color-surface-header: #f6f6f7;
+  --d-ui-color-field: rgba(24, 24, 27, 0.03);
+  --d-ui-color-field-hover: rgba(24, 24, 27, 0.12);
+  /* Contour de surface (carte, tableau, puce, menu, modal). Décoratif : hors 1.4.11. */
+  --d-ui-color-line: #e4e4e7;
+  /* Séparateurs de lignes et de sections. Décoratif : hors 1.4.11. */
+  --d-ui-color-line-subtle: #efeff1;
+  /* Frontière de contrôle au repos (champ, liste, bouton secondaire). 1.4.11 : >= 3:1. */
+  --d-ui-color-line-control: #8a8a93;
+  /* Même contrôle au survol : un cran plus marqué, toujours >= 3:1. */
+  --d-ui-color-line-control-hover: #71717a;
   /* Frontière de contrôle : WCAG 2.2 AA 1.4.11 impose 3:1 contre le fond. */
   --d-ui-color-border: #64748b;
-  /* Trait décoratif uniquement (séparateurs, filets), jamais la limite d'un contrôle. */
-  --d-ui-color-border-subtle: #cbd5e1;
+  /* Alias historique : un séparateur est la même source que `line-subtle`. */
+  --d-ui-color-border-subtle: var(--d-ui-color-line-subtle);
   --d-ui-color-focus: #0f5c4c;
   --d-ui-color-link: #0f5c4c;
   --d-ui-color-link-visited: #6b21a8;
@@ -40,19 +52,25 @@
 }
 
 [data-d-ui-theme='dark'] {
-  --d-ui-color-bg: #0b1220;
-  --d-ui-color-fg: #f1f5f9;
-  --d-ui-color-fg-muted: #94a3b8;
-  --d-ui-color-fg-disabled: #64748b;
+  --d-ui-color-bg: #18181b;
+  --d-ui-color-canvas: #111113;
+  --d-ui-color-fg: #e4e4e7;
+  --d-ui-color-fg-muted: #a1a1aa;
+  --d-ui-color-fg-disabled: #52525b;
   --d-ui-color-brand: #5eead4;
   --d-ui-color-brand-hover: #2dd4bf;
   --d-ui-color-on-brand: #042f2e;
-  --d-ui-color-surface-muted: #1e293b;
-  --d-ui-color-surface-hover: #334155;
-  --d-ui-color-field: rgba(241, 245, 249, 0.03);
-  --d-ui-color-field-hover: rgba(241, 245, 249, 0.12);
-  --d-ui-color-border: #64748b;
-  --d-ui-color-border-subtle: #334155;
+  --d-ui-color-surface-muted: #27272a;
+  --d-ui-color-surface-hover: #3f3f46;
+  --d-ui-color-surface-header: #1d1d20;
+  --d-ui-color-field: rgba(228, 228, 231, 0.03);
+  --d-ui-color-field-hover: rgba(228, 228, 231, 0.12);
+  --d-ui-color-line: #2a2a2e;
+  --d-ui-color-line-subtle: #232326;
+  --d-ui-color-line-control: #71717a;
+  --d-ui-color-line-control-hover: #8a8a93;
+  --d-ui-color-border: #94a3b8;
+  --d-ui-color-border-subtle: var(--d-ui-color-line-subtle);
   --d-ui-color-focus: #5eead4;
   --d-ui-color-link: #5eead4;
   --d-ui-color-link-visited: #d8b4fe;

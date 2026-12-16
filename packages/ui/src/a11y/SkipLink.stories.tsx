@@ -33,11 +33,7 @@ export const Keyboard: Story = {
       <div className="text-fg">
         <SkipLink {...args}>{args.children ?? copy.label}</SkipLink>
         <p className="m-0 text-sm opacity-80">{copy.hint}</p>
-        <main
-          id="main"
-          tabIndex={-1}
-          className="mt-4 rounded-md border border-border p-4"
-        >
+        <main id="main" tabIndex={-1} className="mt-4 rounded-md border border-line p-4">
           {copy.main}
         </main>
       </div>
@@ -64,7 +60,7 @@ export const CustomHref: Story = {
         <main
           id="content"
           tabIndex={-1}
-          className="mt-4 rounded-md border border-border p-4"
+          className="mt-4 rounded-md border border-line p-4"
         >
           {copy.customTarget}
         </main>

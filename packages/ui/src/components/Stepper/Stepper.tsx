@@ -148,7 +148,7 @@ function markerColor(status: StepStatus, color: StepperColor): string {
   if (status === 'current') {
     return cx('bg-bg', uiColorInkClass[color], uiColorBorderClass[color]);
   }
-  return 'bg-bg text-fg-muted border-border';
+  return 'bg-bg text-fg-muted border-line-control';
 }
 
 function labelColor(status: StepStatus, color: StepperColor): string {
@@ -289,7 +289,7 @@ export function Stepper({
               className={cx(
                 'flex-1 px-4 py-3',
                 bordered ? 'rounded-md border' : 'border-t-4',
-                status === 'upcoming' ? 'border-border' : uiColorBorderClass[color],
+                status === 'upcoming' ? 'border-line-control' : uiColorBorderClass[color],
               )}
             >
               <span
@@ -318,7 +318,7 @@ export function Stepper({
                * terminée pleine, en cours creuse et **plus grande**, à venir
                * creuse et petite. Le diamètre porte le repère de l'étape en
                * cours parce que la teinte ne le peut pas : `success` et
-               * `warning` ont presque la même luminance que `border-border`,
+               * `warning` ont presque la même luminance que `line-control`,
                * et deux pastilles creuses ne se distingueraient alors que par
                * la teinte (1.4.1) — d'autant plus qu'en `hideLabels` il ne
                * reste rien d'autre à l'écran.
@@ -333,7 +333,7 @@ export function Stepper({
                     ? cx('bg-current', uiColorInkClass[color], uiColorBorderClass[color])
                     : 'bg-bg',
                   status === 'current' ? uiColorBorderClass[color] : null,
-                  status === 'upcoming' ? 'border-border' : null,
+                  status === 'upcoming' ? 'border-line-control' : null,
                 )}
               />
             </span>
@@ -345,7 +345,7 @@ export function Stepper({
                 /*
                  * Trait plus épais sur l'étape en cours : un contour teinté ne
                  * suffit pas, `success` et `warning` ont presque la luminance
-                 * de `border-border` et resteraient indiscernables d'une étape
+                 * de `line-control` et resteraient indiscernables d'une étape
                  * à venir sans percevoir la couleur (1.4.1).
                  */
                 status === 'current' ? 'border-[3px]' : 'border-2',

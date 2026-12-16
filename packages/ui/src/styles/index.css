@@ -7,6 +7,7 @@
  */
 @theme inline {
   --color-bg: var(--d-ui-color-bg);
+  --color-canvas: var(--d-ui-color-canvas);
   --color-fg: var(--d-ui-color-fg);
   --color-fg-muted: var(--d-ui-color-fg-muted);
   --color-fg-disabled: var(--d-ui-color-fg-disabled);
@@ -15,8 +16,13 @@
   --color-on-brand: var(--d-ui-color-on-brand);
   --color-surface-muted: var(--d-ui-color-surface-muted);
   --color-surface-hover: var(--d-ui-color-surface-hover);
+  --color-surface-header: var(--d-ui-color-surface-header);
   --color-field: var(--d-ui-color-field);
   --color-field-hover: var(--d-ui-color-field-hover);
+  --color-line: var(--d-ui-color-line);
+  --color-line-subtle: var(--d-ui-color-line-subtle);
+  --color-line-control: var(--d-ui-color-line-control);
+  --color-line-control-hover: var(--d-ui-color-line-control-hover);
   --color-border: var(--d-ui-color-border);
   --color-border-subtle: var(--d-ui-color-border-subtle);
   --color-focus: var(--d-ui-color-focus);
@@ -269,7 +275,7 @@
 
 .d-ui-popover-arrow {
   fill: var(--d-ui-color-bg);
-  stroke: var(--d-ui-color-border);
+  stroke: var(--d-ui-color-line);
 }
 
 .d-ui-emoji-popover {

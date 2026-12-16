@@ -48,7 +48,7 @@ export function frameClass({
 }): string {
   return cx(
     'flex w-full min-w-0 gap-2 rounded px-3 text-sm leading-5 text-fg',
-    'bg-field ring-1 ring-inset ring-fg/40',
+    'bg-field ring-1 ring-inset ring-line-control',
     multiline ? 'items-start py-2' : cx('items-center', inputHeightClass[size]),
     invalid
       ? 'ring-2 ring-danger'
@@ -58,7 +58,10 @@ export function frameClass({
             'focus-within:bg-transparent focus-within:ring-2 focus-within:ring-focus',
             focusShadow && 'focus-within:shadow-[var(--d-ui-shadow-focus)]',
           ),
-    !disabled && !invalid && !valid && 'hover:bg-field-hover',
+    !disabled &&
+      !invalid &&
+      !valid &&
+      'hover:bg-field-hover hover:ring-line-control-hover',
     disabled && 'pointer-events-none opacity-50',
   );
 }

@@ -230,7 +230,7 @@ export function DateTimePicker({
                     commitDate(next);
                   }}
                 />
-                <div className="flex items-center justify-center gap-3 border-t border-border pt-3">
+                <div className="flex items-center justify-center gap-3 border-t border-line-subtle pt-3">
                   <TimeSpinner
                     label={hourLabel}
                     incrementLabel={incrementHourLabel}

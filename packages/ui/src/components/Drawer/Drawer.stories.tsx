@@ -524,7 +524,7 @@ function navSource(labels: readonly string[]): string {
 function MobileNavigationDemo({ copy, brand }: { copy: DrawerDocsCopy; brand: string }) {
   const [open, setOpen] = useState(false);
   return (
-    <div className="border-border overflow-hidden rounded-md border">
+    <div className="border-line overflow-hidden rounded-md border">
       <Navbar
         brand={<a href="/">{brand}</a>}
         menuLabel={copy.openNav}

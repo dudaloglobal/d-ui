@@ -265,7 +265,7 @@ describe('Stepper', () => {
   it('marks the current step by shape, not by hue, on every colour', () => {
     /*
      * Deux pièges mesurés dans le navigateur : `neutral`, dont le contour
-     * retombait sur `border-border` — le jeton de l'étape à venir — et
+     * retombait sur `line-control` — le jeton de l'étape à venir — et
      * `success` / `warning`, dont la luminance est si proche de ce même jeton
      * que le contour teinté ne s'en distingue pas sans percevoir la couleur.
      * Le repère de l'étape en cours est donc une forme : trait plus épais sur
@@ -331,7 +331,7 @@ describe('Stepper', () => {
     expect(complete?.classList.contains('bg-success')).toBe(true);
     expect(current?.classList.contains('border-success')).toBe(true);
     // Une étape à venir garde le gris neutre, quelle que soit la couleur choisie.
-    expect(upcoming?.classList.contains('border-border')).toBe(true);
+    expect(upcoming?.classList.contains('border-line-control')).toBe(true);
     // La couleur change, la coche reste : le statut ne tient jamais à la teinte seule.
     expect(container.querySelectorAll('li svg')).toHaveLength(1);
   });

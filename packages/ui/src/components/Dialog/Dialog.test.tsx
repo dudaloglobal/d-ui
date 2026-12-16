@@ -244,7 +244,7 @@ describe('Dialog', () => {
     }
     render(<Chrome />);
     const dialog = await screen.findByRole('dialog');
-    expect(dialog.className).toContain('border-border');
+    expect(dialog.className).toContain('border-line');
     expect(dialog.className).toContain('rounded-xl');
     const footer = dialog.querySelector('[class*="rounded-b-xl"]');
     expect(footer).toBeTruthy();

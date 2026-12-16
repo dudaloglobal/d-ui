@@ -10,7 +10,7 @@ Une exception AA exige un sign-off Accessibilité **et** une décision produit �
 1. HTML sémantique (`button`, `a`, `label`, `dialog`, …). Pas de `div` cliquable.
 2. Nom accessible : texte visible, `aria-label`, ou `VisuallyHidden`. Un contrôle icon-only sans nom est un bug.
 3. Focus visible (`:focus-visible`) — ne jamais `outline: none` sans remplacement.
-4. Contraste des couleurs de tokens ≥ 4.5:1 (texte) / 3:1 (large et UI non-texte). Processus : [docs/tokens.md](./tokens.md) + gel design DS-006.
+4. Contraste des couleurs de tokens ≥ 4.5:1 (texte) / 3:1 (large et UI non-texte). Processus : [docs/tokens.md](./tokens.md) + gel design DS-006. Depuis la v2 (16/12/2026), la frontière d'un contrôle au repos est `line-control` (champ, liste, bouton secondaire) ou `border` (cases, radios, interrupteurs), toutes deux ≥ 3:1 (1.4.11) et vérifiées par `tokens.contrast.test.ts`. Les traits `line` / `line-subtle` (contours de surface et séparateurs) sont décoratifs et hors 1.4.11.
 5. Clavier : Tab, Shift+Tab, Enter/Espace, Escape pour fermer un overlay.
 6. `prefers-reduced-motion` : pas d’animation obligatoire.
 7. Ne pas reposer uniquement sur la couleur pour l’état (erreur, succès).

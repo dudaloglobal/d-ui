@@ -305,7 +305,7 @@ export const Tab = forwardRef<HTMLButtonElement, TabProps>(function Tab(
           ? cx(
               'rounded-lg border',
               selected
-                ? 'border-fg bg-bg font-semibold text-fg'
+                ? 'border-fg bg-bg font-medium text-fg'
                 : 'border-border-subtle bg-transparent font-medium text-fg-muted hover:bg-field hover:text-fg',
               orientation === 'vertical' && 'w-full',
             )

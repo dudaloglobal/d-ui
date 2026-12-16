@@ -316,7 +316,7 @@ export const Context: Story = {
     <ContextMenu
         label="Actions du fichier"
         trigger={
-            <button type="button" className="rounded-md border border-border px-4 py-8">
+            <button type="button" className="rounded-md border border-line-control px-4 py-8">
                 Fiche devoir
             </button>
         }
@@ -347,7 +347,7 @@ export const Context: Story = {
           trigger={
             <button
               type="button"
-              className="rounded-md border border-border bg-bg px-4 py-8 text-start text-fg"
+              className="rounded-md border border-line-control bg-bg px-4 py-8 text-start text-fg"
             >
               {copy.card}
             </button>

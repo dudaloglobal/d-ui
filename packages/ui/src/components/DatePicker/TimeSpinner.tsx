@@ -73,7 +73,7 @@ export function TimeSpinner({
         onKeyDown={handleKey}
         className={cx(
           'min-w-10 rounded-md px-2 py-1 text-center text-lg font-medium tabular-nums',
-          'ring-1 ring-inset ring-border',
+          'ring-1 ring-inset ring-line-control',
           'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus',
           disabled && 'opacity-50',
         )}

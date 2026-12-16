@@ -284,8 +284,8 @@ export const docsCopy = {
     },
     contrast: { fr: 'Contraste', en: 'Contrast' },
     contrastBody: {
-      fr: 'Cible release : **WCAG 2.2 AA** — 4.5:1 pour le texte, 3:1 pour l’UI non texte. Les valeurs actuelles sont un bootstrap ; le gel Figma (DS-006) les remplaçera **sans renommer** les variables si possible.',
-      en: 'Release target: **WCAG 2.2 AA** — 4.5:1 for text, 3:1 for non-text UI. Current values are a bootstrap; the Figma freeze (DS-006) will replace them **without renaming** variables if possible.',
+      fr: 'Cible release : **WCAG 2.2 AA** — 4.5:1 pour le texte, 3:1 pour l’UI non texte. Depuis la v2, les traits sont séparés par rôle : `line` et `line-subtle` sont décoratifs (hors 1.4.11) ; `line-control` (contrôles au repos), `line-control-hover` (survol) et `border` (cases, radios, interrupteurs) sont des frontières ≥ 3:1. `canvas` (fond de page) et `surface-header` (en-tête de tableau) complètent le texte. Toutes les paires sont vérifiées dans `tokens.contrast.test.ts` ; valeurs et usages détaillés dans `docs/tokens.md`.',
+      en: 'Release target: **WCAG 2.2 AA** — 4.5:1 for text, 3:1 for non-text UI. Since v2, lines are split by role: `line` and `line-subtle` are decorative (outside 1.4.11); `line-control` (controls at rest), `line-control-hover` (hover) and `border` (checkboxes, radios, switches) are ≥ 3:1 boundaries. `canvas` (page background) and `surface-header` (table header) round out the text set. Every pair is checked in `tokens.contrast.test.ts`; values and usage detailed in `docs/tokens.md`.',
     },
     doColor: {
       fr: '`color: var(--d-ui-color-fg)` ou `className="text-fg"` **dans** le package',

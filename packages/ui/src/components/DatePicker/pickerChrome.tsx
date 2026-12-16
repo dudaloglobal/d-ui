@@ -67,4 +67,4 @@ export function ClockGlyph() {
 }
 
 export const pickerPanelClass =
-  'rounded-md border border-border bg-bg px-3 py-3 text-fg shadow-lg';
+  'rounded-md border border-line bg-bg px-3 py-3 text-fg shadow-lg';

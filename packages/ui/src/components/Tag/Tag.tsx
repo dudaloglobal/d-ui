@@ -90,7 +90,7 @@ function tagClassName({
     appearance === 'outline' && 'border bg-transparent',
     appearance === 'outline' &&
       (hue === 'neutral'
-        ? 'border-border text-fg'
+        ? 'border-line text-fg'
         : `border-current ${uiColorInkClass[hue]}`),
     className,
   );

@@ -235,7 +235,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Che
                     'peer-hover:bg-field-hover peer-checked:peer-hover:bg-brand',
                     isInvalid
                       ? 'ring-2 ring-inset ring-danger peer-checked:ring-danger'
-                      : 'ring-1 ring-inset ring-fg/40 peer-checked:ring-brand',
+                      : 'ring-1 ring-inset ring-border peer-checked:ring-brand',
                   ),
               isDisabled && 'opacity-50',
             )}
