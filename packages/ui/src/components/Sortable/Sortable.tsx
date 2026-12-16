@@ -311,7 +311,7 @@ export function SortableItem({
         data-dragging={isDragging || undefined}
         data-over={targeted || undefined}
         className={cx(
-          'relative flex items-center gap-2 rounded-md border border-border-subtle bg-bg px-3 py-2 text-fg',
+          'relative flex items-center gap-2 rounded-md border border-line bg-bg px-3 py-2 text-fg',
           isDragging && 'z-10 shadow-lg ring-2 ring-brand',
           targeted && 'bg-surface-muted',
           className,

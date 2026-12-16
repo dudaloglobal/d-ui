@@ -1,6 +1,7 @@
 /** Public CSS custom property names. Source of truth: `styles/tokens.css`. */
 export const tokenNames = {
   colorBg: '--d-ui-color-bg',
+  colorCanvas: '--d-ui-color-canvas',
   colorFg: '--d-ui-color-fg',
   colorFgMuted: '--d-ui-color-fg-muted',
   colorFgDisabled: '--d-ui-color-fg-disabled',
@@ -9,8 +10,13 @@ export const tokenNames = {
   colorOnBrand: '--d-ui-color-on-brand',
   colorSurfaceMuted: '--d-ui-color-surface-muted',
   colorSurfaceHover: '--d-ui-color-surface-hover',
+  colorSurfaceHeader: '--d-ui-color-surface-header',
   colorField: '--d-ui-color-field',
   colorFieldHover: '--d-ui-color-field-hover',
+  colorLine: '--d-ui-color-line',
+  colorLineSubtle: '--d-ui-color-line-subtle',
+  colorLineControl: '--d-ui-color-line-control',
+  colorLineControlHover: '--d-ui-color-line-control-hover',
   colorBorder: '--d-ui-color-border',
   colorBorderSubtle: '--d-ui-color-border-subtle',
   colorFocus: '--d-ui-color-focus',

@@ -302,7 +302,7 @@ export const FileUpload = forwardRef<HTMLInputElement, FileUploadProps>(
         className={cx(
           'relative flex flex-col items-center justify-center gap-3 rounded-md border-2 border-dashed text-center',
           sizeClass[size],
-          dragging ? 'border-brand bg-surface-muted' : 'border-border bg-field',
+          dragging ? 'border-brand bg-surface-muted' : 'border-line-control bg-field',
           isInvalid && 'border-danger',
           isDisabled && 'pointer-events-none opacity-50',
           'focus-within:ring-2 focus-within:ring-focus',

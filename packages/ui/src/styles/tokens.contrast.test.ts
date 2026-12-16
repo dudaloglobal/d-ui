@@ -10,7 +10,7 @@ import { describe, expect, it } from 'vitest';
  * il échoue le jour où une nouvelle palette casse un rapport de contraste,
  * au lieu de le laisser découvrir en audit d'accessibilité.
  *
- * Voir docs/adr/0001-fondations-tokens.md.
+ * Voir docs/accessibility.md et docs/tokens.md.
  */
 
 type Tokens = Record<string, string>;
@@ -108,13 +108,32 @@ function contrast(a: string, b: string): number {
  */
 const REQUIREMENTS = [
   { fg: 'fg', bg: 'bg', ratio: 4.5, rule: '1.4.3 texte courant' },
+  { fg: 'fg', bg: 'canvas', ratio: 4.5, rule: '1.4.3 texte sur fond de page' },
   { fg: 'fg', bg: 'surface-muted', ratio: 4.5, rule: '1.4.3 texte sur surface' },
+  {
+    fg: 'fg',
+    bg: 'surface-header',
+    ratio: 4.5,
+    rule: '1.4.3 texte sur en-tête de tableau',
+  },
   { fg: 'fg-muted', bg: 'bg', ratio: 4.5, rule: '1.4.3 texte secondaire' },
+  {
+    fg: 'fg-muted',
+    bg: 'canvas',
+    ratio: 4.5,
+    rule: '1.4.3 texte secondaire sur fond de page',
+  },
   {
     fg: 'fg-muted',
     bg: 'surface-muted',
     ratio: 4.5,
     rule: '1.4.3 texte secondaire sur surface',
+  },
+  {
+    fg: 'fg-muted',
+    bg: 'surface-header',
+    ratio: 4.5,
+    rule: '1.4.3 texte secondaire sur en-tête de tableau',
   },
   { fg: 'on-brand', bg: 'brand', ratio: 4.5, rule: '1.4.3 texte sur marque' },
   { fg: 'link', bg: 'bg', ratio: 4.5, rule: '1.4.3 lien' },
@@ -129,13 +148,38 @@ const REQUIREMENTS = [
   },
   { fg: 'on-danger', bg: 'danger', ratio: 4.5, rule: '1.4.3 texte sur danger' },
   { fg: 'border', bg: 'bg', ratio: 3, rule: '1.4.11 frontière de contrôle' },
+  { fg: 'border', bg: 'canvas', ratio: 3, rule: '1.4.11 frontière sur fond de page' },
   {
     fg: 'border',
     bg: 'surface-muted',
     ratio: 3,
     rule: '1.4.11 frontière sur surface',
   },
+  {
+    fg: 'line-control',
+    bg: 'bg',
+    ratio: 3,
+    rule: '1.4.11 frontière de contrôle (line-control)',
+  },
+  {
+    fg: 'line-control',
+    bg: 'canvas',
+    ratio: 3,
+    rule: '1.4.11 line-control sur fond de page',
+  },
+  {
+    fg: 'line-control',
+    bg: 'surface-muted',
+    ratio: 3,
+    rule: '1.4.11 line-control sur surface',
+  },
   { fg: 'focus', bg: 'bg', ratio: 3, rule: '1.4.11 anneau de focus' },
+  {
+    fg: 'focus',
+    bg: 'canvas',
+    ratio: 3,
+    rule: '1.4.11 anneau de focus sur fond de page',
+  },
   {
     fg: 'focus',
     bg: 'surface-muted',

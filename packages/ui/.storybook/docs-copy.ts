@@ -284,8 +284,8 @@ export const docsCopy = {
     },
     contrast: { fr: 'Contraste', en: 'Contrast' },
     contrastBody: {
-      fr: 'Cible release : **WCAG 2.2 AA** — 4.5:1 pour le texte, 3:1 pour l’UI non texte. Les valeurs actuelles sont un bootstrap ; le gel Figma (DS-006) les remplaçera **sans renommer** les variables si possible.',
-      en: 'Release target: **WCAG 2.2 AA** — 4.5:1 for text, 3:1 for non-text UI. Current values are a bootstrap; the Figma freeze (DS-006) will replace them **without renaming** variables if possible.',
+      fr: 'Cible release : **WCAG 2.2 AA** — 4.5:1 pour le texte, 3:1 pour l’UI non texte. Depuis la v2, les traits sont séparés par rôle : `line` et `line-subtle` sont décoratifs (hors 1.4.11) ; `line-control` (contrôles au repos), `line-control-hover` (survol) et `border` (cases, radios, interrupteurs) sont des frontières ≥ 3:1. `canvas` (fond de page) et `surface-header` (en-tête de tableau) complètent le texte. Toutes les paires sont vérifiées dans `tokens.contrast.test.ts` ; valeurs et usages détaillés dans `docs/tokens.md`.',
+      en: 'Release target: **WCAG 2.2 AA** — 4.5:1 for text, 3:1 for non-text UI. Since v2, lines are split by role: `line` and `line-subtle` are decorative (outside 1.4.11); `line-control` (controls at rest), `line-control-hover` (hover) and `border` (checkboxes, radios, switches) are ≥ 3:1 boundaries. `canvas` (page background) and `surface-header` (table header) round out the text set. Every pair is checked in `tokens.contrast.test.ts`; values and usage detailed in `docs/tokens.md`.',
     },
     doColor: {
       fr: '`color: var(--d-ui-color-fg)` ou `className="text-fg"` **dans** le package',
@@ -566,8 +566,8 @@ export const docsCopy = {
       en: '`<Divider label="End of results" />` only if the break is meaningful',
     },
     dontBorder: {
-      fr: 'Un `border-border` sur un `div` bricolé',
-      en: 'A homemade `div` with `border-border`',
+      fr: 'Un filet `border-line-subtle` sur un `div` bricolé',
+      en: 'A homemade `div` with a `border-line-subtle` rule',
     },
     dontEvery: {
       fr: 'Labelliser chaque filet décoratif',
@@ -1683,8 +1683,8 @@ export const docsCopy = {
     },
     panelChrome: { fr: 'Bordure et coins', en: 'Border and corners' },
     usePanelChrome: {
-      fr: '`bordered` ajoute une bordure `border-border` autour du panneau. `radius` règle l’arrondi (`none`, `sm`, `md`, `lg`, `xl`) — le pied de page teinté (`DialogActions` avec `surface`) suit le même rayon en bas.',
-      en: '`bordered` adds a `border-border` outline around the panel. `radius` sets the corner rounding (`none`, `sm`, `md`, `lg`, `xl`) — a tinted footer (`DialogActions` with `surface`) matches the same bottom radius.',
+      fr: '`bordered` ajoute une bordure `border-line` autour du panneau. `radius` règle l’arrondi (`none`, `sm`, `md`, `lg`, `xl`) — le pied de page teinté (`DialogActions` avec `surface`) suit le même rayon en bas.',
+      en: '`bordered` adds a `border-line` outline around the panel. `radius` sets the corner rounding (`none`, `sm`, `md`, `lg`, `xl`) — a tinted footer (`DialogActions` with `surface`) matches the same bottom radius.',
     },
     scrollable: { fr: 'En-tête et pied de page fixes', en: 'Fixed header and footer' },
     useScrollable: {

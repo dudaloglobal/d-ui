@@ -400,7 +400,7 @@ export function TableData<Row>({
         size={size}
         stickyHeader={stickyHeader}
         aria-busy={loading || undefined}
-        className={cx('border-border-subtle rounded-md border', className)}
+        className={cx('border-line rounded-md border', className)}
       >
         {/*
           La légende reprend la géométrie des cellules : sans padding, le texte

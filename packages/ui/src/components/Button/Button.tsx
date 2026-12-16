@@ -64,7 +64,8 @@ export type ButtonProps = ButtonOwn &
 
 const variantClass: Record<ButtonVariant, string> = {
   primary: 'bg-brand text-on-brand hover:bg-brand-hover',
-  secondary: 'bg-surface-muted text-fg border border-border hover:bg-surface-hover',
+  secondary:
+    'bg-surface-muted text-fg border border-line-control hover:border-line-control-hover hover:bg-surface-hover',
   ghost: 'bg-transparent text-fg hover:bg-surface-muted',
   destructive: 'bg-danger text-on-danger hover:brightness-95',
 };

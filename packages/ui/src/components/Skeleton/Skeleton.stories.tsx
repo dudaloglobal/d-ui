@@ -101,7 +101,7 @@ export const Card: Story = {
     const copy = loadingCopy(docsLocale(globals.locale));
     return (
       <Loading label={copy.loading}>
-        <div className="border-border rounded-lg border p-4">
+        <div className="border-line rounded-lg border p-4">
           <Skeleton height={120} />
           <Skeleton shape="text" width="45%" className="mt-4" />
           <SkeletonText lines={2} className="mt-3" />
@@ -124,7 +124,7 @@ export const Widget: Story = {
     const copy = loadingCopy(docsLocale(globals.locale));
     return (
       <Loading label={copy.loading}>
-        <div className="border-border rounded-lg border p-4">
+        <div className="border-line rounded-lg border p-4">
           <div className="flex items-center justify-between">
             <Skeleton shape="text" width="40%" />
             <Skeleton shape="circle" size={24} />

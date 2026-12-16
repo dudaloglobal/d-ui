@@ -87,7 +87,7 @@ function SplitButton({
     <div
       className={cx(
         'inline-flex overflow-hidden rounded-md',
-        outlined && 'ring-1 ring-inset ring-border',
+        outlined && 'ring-1 ring-inset ring-line-control',
       )}
     >
       <Button

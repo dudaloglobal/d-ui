@@ -152,7 +152,7 @@ function Panel({
       id={id}
       aria-label={label}
       className={cx(
-        'flex h-full flex-col border-e border-border bg-bg text-fg',
+        'flex h-full flex-col border-e border-line bg-bg text-fg',
         collapsed ? 'w-14' : 'w-56',
         className,
       )}

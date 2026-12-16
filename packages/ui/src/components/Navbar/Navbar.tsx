@@ -55,7 +55,7 @@ export function Navbar({
     <header
       {...rest}
       className={cx(
-        'flex h-14 items-center gap-3 border-b border-border bg-bg px-3 text-fg',
+        'flex h-14 items-center gap-3 border-b border-line bg-bg px-3 text-fg',
         className,
       )}
     >

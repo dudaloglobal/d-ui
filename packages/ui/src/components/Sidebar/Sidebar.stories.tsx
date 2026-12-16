@@ -215,7 +215,7 @@ return (
     function Shell() {
       const [open, setOpen] = useState(false);
       return (
-        <div className="overflow-hidden rounded-md border border-border">
+        <div className="overflow-hidden rounded-md border border-line">
           <SkipLink>{skip.label}</SkipLink>
           <Navbar
             brand={<a href="/">{nav.brand}</a>}

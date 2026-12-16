@@ -25,7 +25,10 @@ export const IconOnlyName: Story = {
   render: (_, { globals }) => {
     const copy = visuallyHiddenCopy(docsLocale(globals.locale));
     return (
-      <button type="button" className="text-fg rounded-md border border-border px-3 py-2">
+      <button
+        type="button"
+        className="text-fg rounded-md border border-line-control px-3 py-2"
+      >
         <span aria-hidden="true">×</span>
         <VisuallyHidden>{copy.close}</VisuallyHidden>
       </button>

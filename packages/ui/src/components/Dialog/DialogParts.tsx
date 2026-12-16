@@ -82,7 +82,10 @@ export type DialogHeaderProps = HTMLAttributes<HTMLElement>;
  */
 export function DialogHeader({ className, ...rest }: DialogHeaderProps) {
   return (
-    <header {...rest} className={cx('border-border shrink-0 border-b pb-4', className)} />
+    <header
+      {...rest}
+      className={cx('border-line-subtle shrink-0 border-b pb-4', className)}
+    />
   );
 }
 

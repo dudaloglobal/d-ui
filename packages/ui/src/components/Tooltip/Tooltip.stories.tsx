@@ -149,7 +149,7 @@ export const Portal: Story = {
   render: (_, { globals }) => {
     const copy = overlayCopy(docsLocale(globals.locale));
     return (
-      <div className="relative h-24 overflow-hidden rounded-md border border-border p-4">
+      <div className="relative h-24 overflow-hidden rounded-md border border-line p-4">
         <Tooltip content={copy.tip} defaultOpen delayMs={0}>
           <Button variant="secondary">{copy.help}</Button>
         </Tooltip>

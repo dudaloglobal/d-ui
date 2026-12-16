@@ -46,7 +46,7 @@ export type CardProps = HTMLAttributes<HTMLElement> & {
 };
 
 const interactiveClass =
-  'transition-colors hover:border-border hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-bg';
+  'transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-bg';
 
 const headerPad: Record<CardSize, string> = {
   xxs: 'gap-0.5 px-2 pt-2 pb-1',
@@ -101,7 +101,7 @@ export function Card({
   const buttonDisabled = as === 'button' && disabled;
   const tint = color === 'neutral' ? undefined : uiColorSoftStyle(color);
   const classNames = cx(
-    'flex overflow-hidden border border-border-subtle bg-bg text-start text-fg no-underline',
+    'flex overflow-hidden border border-line bg-bg text-start text-fg no-underline',
     orientation === 'horizontal' ? 'flex-col sm:flex-row sm:items-stretch' : 'flex-col',
     cornerRadiusClass[radius],
     interactive && interactiveClass,

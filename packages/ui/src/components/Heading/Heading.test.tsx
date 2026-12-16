@@ -26,7 +26,7 @@ describe('Heading', () => {
     render(<Heading level={1}>Accueil</Heading>);
     expect(screen.getByRole('heading', { level: 1 })).toHaveClass(
       'text-4xl',
-      'font-normal',
+      'font-medium',
     );
     expect(screen.getByRole('heading', { level: 1 })).not.toHaveClass('font-bold');
   });

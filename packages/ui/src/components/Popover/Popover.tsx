@@ -140,7 +140,7 @@ export function Popover({
       id={panelId}
       className={cx(
         portal.className,
-        !unstyled && 'max-w-sm border border-border bg-bg px-3 py-3 text-fg shadow-lg',
+        !unstyled && 'max-w-sm border border-line bg-bg px-3 py-3 text-fg shadow-lg',
         cornerRadiusClass[radius],
         'outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-bg',
         className,

@@ -145,10 +145,7 @@ export function Accordion({
     <AccordionContext.Provider value={{ type, open, toggle, size }}>
       <div
         data-d-ui-accordion=""
-        className={cx(
-          'rounded-lg border border-border-subtle bg-bg font-sans text-fg',
-          className,
-        )}
+        className={cx('rounded-lg border border-line bg-bg font-sans text-fg', className)}
       >
         {children}
       </div>

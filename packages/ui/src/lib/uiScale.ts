@@ -43,7 +43,7 @@ export const uiColorInkClass: Record<UiColor, string> = {
  * Contour de la même teinte.
  *
  * `neutral` suit `uiColorInkClass` et prend l'encre du texte, **pas**
- * `border-border` : ce jeton est celui des éléments inertes, et un composant
+ * `line-control` : ce jeton est celui des contrôles inertes, et un composant
  * qui l'emploierait pour marquer un état actif rendrait cet état indiscernable
  * de son voisin au repos.
  */

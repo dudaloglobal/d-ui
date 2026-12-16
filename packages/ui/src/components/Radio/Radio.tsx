@@ -174,7 +174,7 @@ export const Radio = forwardRef<HTMLInputElement, RadioProps>(function Radio(
               'peer-checked:bg-brand peer-checked:ring-brand',
               isInvalid
                 ? 'ring-2 ring-inset ring-danger peer-checked:ring-danger'
-                : 'ring-1 ring-inset ring-fg/40',
+                : 'ring-1 ring-inset ring-border',
               isDisabled && 'opacity-50',
             )}
           >

@@ -426,7 +426,7 @@ function MenuView({
       aria-labelledby={undefined}
       className={cx(
         portal.className,
-        'min-w-44 rounded-md border border-border bg-bg py-1 text-fg shadow-lg outline-none',
+        'min-w-44 rounded-md border border-line bg-bg py-1 text-fg shadow-lg outline-none',
         className,
       )}
     >

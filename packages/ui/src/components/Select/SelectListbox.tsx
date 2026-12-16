@@ -86,7 +86,7 @@ export function SelectListbox({
       className="d-ui-listbox max-h-[inherit] overflow-auto rounded-md bg-bg py-1 text-fg"
     >
       {beforeOptions && showOptions ? (
-        <div className="border-b border-border py-1">{beforeOptions}</div>
+        <div className="border-b border-line-subtle py-1">{beforeOptions}</div>
       ) : null}
       {loading ? (
         <SkeletonText lines={4} lastLineWidth="100%" className="px-3 py-2" />
