@@ -398,7 +398,7 @@ export const dialogArgTypes = {
   bordered: {
     control: 'boolean' as const,
     description:
-      'Bordure `border-border` autour du panneau. Défaut : sans bordure (LumApps).',
+      'Bordure `border-line` autour du panneau. Défaut : sans bordure (LumApps).',
   },
   radius: cornerRadiusArgType('lg'),
   initialFocus: {

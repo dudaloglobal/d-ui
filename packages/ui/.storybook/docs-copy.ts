@@ -566,8 +566,8 @@ export const docsCopy = {
       en: '`<Divider label="End of results" />` only if the break is meaningful',
     },
     dontBorder: {
-      fr: 'Un `border-border` sur un `div` bricolé',
-      en: 'A homemade `div` with `border-border`',
+      fr: 'Un filet `border-line-subtle` sur un `div` bricolé',
+      en: 'A homemade `div` with a `border-line-subtle` rule',
     },
     dontEvery: {
       fr: 'Labelliser chaque filet décoratif',
@@ -1683,8 +1683,8 @@ export const docsCopy = {
     },
     panelChrome: { fr: 'Bordure et coins', en: 'Border and corners' },
     usePanelChrome: {
-      fr: '`bordered` ajoute une bordure `border-border` autour du panneau. `radius` règle l’arrondi (`none`, `sm`, `md`, `lg`, `xl`) — le pied de page teinté (`DialogActions` avec `surface`) suit le même rayon en bas.',
-      en: '`bordered` adds a `border-border` outline around the panel. `radius` sets the corner rounding (`none`, `sm`, `md`, `lg`, `xl`) — a tinted footer (`DialogActions` with `surface`) matches the same bottom radius.',
+      fr: '`bordered` ajoute une bordure `border-line` autour du panneau. `radius` règle l’arrondi (`none`, `sm`, `md`, `lg`, `xl`) — le pied de page teinté (`DialogActions` avec `surface`) suit le même rayon en bas.',
+      en: '`bordered` adds a `border-line` outline around the panel. `radius` sets the corner rounding (`none`, `sm`, `md`, `lg`, `xl`) — a tinted footer (`DialogActions` with `surface`) matches the same bottom radius.',
     },
     scrollable: { fr: 'En-tête et pied de page fixes', en: 'Fixed header and footer' },
     useScrollable: {
