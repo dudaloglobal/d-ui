@@ -22,6 +22,7 @@ export const storyNameEn: Record<string, string> = {
   'Forte emphase': 'High emphasis',
   'Emphase moyenne': 'Medium emphasis',
   'Bouton bascule': 'Toggle button',
+  'Teinté (soft)': 'Tinted (soft)',
   'Faible emphase': 'Low emphasis',
   'Action irréversible': 'Irreversible action',
   'Lien habillé en bouton': 'Link dressed as a button',

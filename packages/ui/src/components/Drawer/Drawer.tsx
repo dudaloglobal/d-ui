@@ -19,11 +19,7 @@ import { cx } from '../../lib/cx';
 import type { DialogSize } from '../Dialog/Dialog';
 import type { DialogContextValue } from '../Dialog/DialogContext';
 import { DialogFrame } from '../Dialog/DialogFrame';
-import {
-  overlayPortalProps,
-  useInheritedTheme,
-  usePrefersReducedMotion,
-} from '../floating';
+import { overlayPortalProps, usePortalTheme, usePrefersReducedMotion } from '../floating';
 
 /** Bord de l'écran auquel le panneau s'attache. `left` / `right` : bord physique. */
 export type DrawerSide = 'left' | 'right' | 'top' | 'bottom';
@@ -129,7 +125,7 @@ export function Drawer({
   const role = useRole(context, { role: 'dialog' });
   const { getFloatingProps } = useInteractions([dismiss, role]);
 
-  const theme = useInheritedTheme(anchor);
+  const { theme, style: portalStyle } = usePortalTheme(anchor);
   const portal = overlayPortalProps(theme);
   const reducedMotion = usePrefersReducedMotion();
 
@@ -168,10 +164,10 @@ export function Drawer({
           <FloatingOverlay
             lockScroll
             data-d-ui-theme={portal['data-d-ui-theme']}
-            style={{ overflow: 'clip' }}
+            style={{ overflow: 'clip', ...portalStyle }}
             className={cx(
               portal.className,
-              'bg-black/70',
+              'bg-overlay',
               reducedMotion ? null : 'd-ui-dialog-overlay',
             )}
           >
@@ -190,7 +186,7 @@ export function Drawer({
                 aria-labelledby={hasTitle ? value.titleId : undefined}
                 aria-describedby={hasDescription ? value.descriptionId : undefined}
                 className={cx(
-                  'bg-bg text-fg absolute flex flex-col shadow-[0_8px_32px_rgb(0_0_0/0.2)] outline-none',
+                  'bg-surface-raised text-fg absolute flex flex-col shadow-lg outline-none',
                   sideClass[side],
                   horizontal ? widthClass[size] : heightClass[size],
                   reducedMotion ? null : slideClass[side],

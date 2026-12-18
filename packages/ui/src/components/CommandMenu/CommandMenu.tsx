@@ -213,7 +213,7 @@ function CommandMenuPanel({
           ) : undefined
         }
         className={cx(
-          'rounded-md',
+          'rounded-inner',
           !item.disabled && 'cursor-pointer',
           isActive && !item.disabled && 'bg-surface-hover',
         )}

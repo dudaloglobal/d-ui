@@ -37,6 +37,44 @@ Depuis la refonte v2, les traits sont séparés par rôle. Un seul jeton par rô
 - `line-control`, `border` et `focus` sont des **frontières de contrôle** : ≥ 3:1 vérifié par `tokens.contrast.test.ts` sur `bg`, `canvas` et `surface-muted`.
 - `line-control-hover` reprend, par thème, l'autre valeur de l'échelle neutre (≥ 3:1 des deux côtés).
 
+## Design soft (DS2, 18/12/2026)
+
+Surfaces blanches détachées du fond par une ombre douce et un trait `line`, arrondis dérivés d'un seul réglage, états portés par des aplats teintés plutôt que par des contours. Aucun jeton supprimé ni renommé.
+
+### Arrondis
+
+Un seul réglage, `--d-ui-radius-control` (8 px, surchargé par l'arrondi du tenant) ; les autres en dérivent par `calc()`. Jamais d'arrondi écrit en dur.
+
+| Jeton                   | Valeur                    | Usage                        |
+| ----------------------- | ------------------------- | ---------------------------- |
+| `--d-ui-radius-control` | 8 px (tenant)             | Bouton, champ, liste         |
+| `--d-ui-radius-xs`      | contrôle × 0,5 (4 px)     | Case à cocher                |
+| `--d-ui-radius-inner`   | contrôle × 0,75 (6 px)    | Élément de menu, infobulle   |
+| `--d-ui-radius-card`    | contrôle × 1,5 (12 px)    | Carte, menu, toast, alerte   |
+| `--d-ui-radius-panel`   | contrôle × 2 (16 px)      | Modal, tiroir                |
+| `--d-ui-radius-md`      | alias de `radius-control` | Compat historique (6 → 8 px) |
+
+Utilitaires Tailwind : `rounded-control|xs|inner|card|panel`. Rôles du type `CornerRadius` (`lib/cornerRadius.ts`) : `control`, `card`, `panel`, à préférer aux tailles brutes pour suivre le tenant.
+
+### Ombres et surfaces flottantes
+
+| Jeton                         | Clair                 | Sombre             |
+| ----------------------------- | --------------------- | ------------------ |
+| `--d-ui-shadow-xs`            | ombre légère          | `none`             |
+| `--d-ui-shadow-sm`            | carte                 | `none`             |
+| `--d-ui-shadow-md`            | menu, liste, toast    | ombre portée       |
+| `--d-ui-shadow-lg`            | modal, tiroir         | ombre portée       |
+| `--d-ui-color-surface-raised` | `#ffffff`             | `#1f1f23`          |
+| `--d-ui-overlay`              | `rgb(24 24 27 / .40)` | `rgb(0 0 0 / .60)` |
+
+En sombre, pas d'ombre de carte (`shadow-xs`/`sm` à `none`) : le relief vient de `surface-raised`, plus claire que `bg`. Menus, toasts et modals sont posés sur `surface-raised`.
+
+### Aplats teintés et focus
+
+- `--d-ui-color-brand-subtle` : couleur principale à 10 % sur `bg` (`color-mix`), dérivée du tenant. Bouton `soft`, puce choisie, avatar, état vide.
+- Badges et alertes : aplat de l'état à 8–9 % sur `bg`, texte dans la couleur de l'état, sans contour.
+- `--d-ui-shadow-focus` : halo adouci, un seul anneau de 3 px à 22 % dérivé de `--d-ui-color-focus` (le second halo flou disparaît).
+
 ## Contraste (vérifié par `tokens.contrast.test.ts`)
 
 | Paire                                            | Clair    | Sombre   | Cible                                   |
@@ -52,7 +90,11 @@ Depuis la refonte v2, les traits sont séparés par rôle. Un seul jeton par rô
 | Focus `focus` / fonds                            | ≥ 3:1    | ≥ 3:1    | ≥ 3:1 (1.4.11)                          |
 | Erreur `danger` / `bg`                           | ≥ 4,5:1  | ≥ 4,5:1  | ≥ 4,5:1 (1.4.3)                         |
 | Disabled `fg-disabled` / `bg`                    | —        | —        | texte disabled : peut rester sous 4,5:1 |
+| Badge : état / aplat 8 %                         | ≥ 4,5:1  | ≥ 4,5:1  | ≥ 4,5:1 (1.4.3)                         |
+| Lien `link` / `brand-subtle` (3 tenants)         | ≥ 4,5:1  | ≥ 4,5:1  | ≥ 4,5:1 (1.4.3)                         |
+| `fg`, `fg-muted` / `surface-raised`              | ≥ 4,5:1  | ≥ 4,5:1  | ≥ 4,5:1 (1.4.3)                         |
+| Focus `focus` / `bg`, `canvas` (3 tenants)       | ≥ 3:1    | ≥ 3:1    | ≥ 3:1 (1.4.11)                          |
 
-« fonds » = `bg`, `canvas` et `surface-muted`. `line` et `line-subtle` ne sont pas soumis à 1.4.11.
+« fonds » = `bg`, `canvas` et `surface-muted`. `line` et `line-subtle` ne sont pas soumis à 1.4.11. Les aplats teintés (badges, `brand-subtle`) et le focus sont vérifiés sur **trois thèmes de tenant** (Dudalo, tenant très clair, tenant très foncé).
 
-White-label : passer `tokens` à `ThemeProvider` (`brand`, `brandHover`, `onBrand`, `focus`).
+White-label : passer `tokens` à `ThemeProvider` (`brand`, `brandHover`, `onBrand`, `focus`, `radiusControl`). `radiusControl` surcharge l'arrondi de contrôle du tenant ; tous les autres rayons en dérivent.

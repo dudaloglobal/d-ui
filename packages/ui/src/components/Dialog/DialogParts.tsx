@@ -81,12 +81,7 @@ export type DialogHeaderProps = HTMLAttributes<HTMLElement>;
  * flex et seul le `DialogBody` défile.
  */
 export function DialogHeader({ className, ...rest }: DialogHeaderProps) {
-  return (
-    <header
-      {...rest}
-      className={cx('border-line-subtle shrink-0 border-b pb-4', className)}
-    />
-  );
+  return <header {...rest} className={cx('shrink-0 pb-4', className)} />;
 }
 
 export type DialogBodyProps = HTMLAttributes<HTMLDivElement>;

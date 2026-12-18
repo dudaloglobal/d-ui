@@ -9,7 +9,7 @@ import {
   useInteractions,
 } from '@floating-ui/react';
 import { useState, type CSSProperties } from 'react';
-import { OVERLAY_PADDING, overlayPortalProps, useInheritedTheme } from '../floating';
+import { OVERLAY_PADDING, overlayPortalProps, usePortalTheme } from '../floating';
 
 type SelectOverlay = {
   refs: { setFloating: (node: HTMLElement | null) => void };
@@ -17,6 +17,8 @@ type SelectOverlay = {
   getReferenceProps: (userProps?: object) => Record<string, unknown>;
   getFloatingProps: (userProps?: object) => Record<string, unknown>;
   portal: ReturnType<typeof overlayPortalProps>;
+  /** Surcharges `--d-ui-*` du tenant à poser sur la liste (portail). */
+  portalStyle: CSSProperties;
   setReference: (node: Element | null) => void;
 };
 
@@ -59,7 +61,7 @@ export function useSelectOverlay(
     ],
     whileElementsMounted: autoUpdate,
   });
-  const theme = useInheritedTheme(referenceEl);
+  const { theme, style: portalStyle } = usePortalTheme(referenceEl);
   const portal = overlayPortalProps(theme);
   const dismiss = useDismiss(context, {
     bubbles: false,
@@ -88,6 +90,7 @@ export function useSelectOverlay(
     getReferenceProps,
     getFloatingProps,
     portal,
+    portalStyle,
     setReference,
   };
 }

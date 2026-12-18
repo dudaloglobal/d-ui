@@ -18,7 +18,7 @@ export type AlertProps = Omit<HTMLAttributes<HTMLDivElement>, 'title'> & {
   variant?: AlertVariant;
   title?: ReactNode;
   icon?: ReactNode;
-  /** Fond teinté et bordure. `false` = variante « trimmed » LumApps Message. */
+  /** Aplat teinté de l'état, sans contour. `false` = variante « trimmed » LumApps Message. */
   hasBackground?: boolean;
   /** Boutons ou liens (`Button`, `Link`). */
   actions?: ReactNode;
@@ -79,7 +79,7 @@ export function Alert({
       role={role}
       className={cx(
         'flex items-start gap-3 text-start',
-        hasBackground ? 'rounded-md border px-3 py-2' : 'px-0 py-1',
+        hasBackground ? 'rounded-card px-3 py-2' : 'px-0 py-1',
         className,
       )}
       style={{ ...surface, ...style }}

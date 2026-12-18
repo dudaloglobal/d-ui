@@ -19,13 +19,13 @@ describe('Heading', () => {
 
     const heading = screen.getByRole('heading', { level: 2 });
     expect(heading.tagName).toBe('H2');
-    expect(heading).toHaveClass('text-4xl');
+    expect(heading).toHaveClass('text-3xl');
   });
 
   it('derives the visual size from the level by default', () => {
     render(<Heading level={1}>Accueil</Heading>);
     expect(screen.getByRole('heading', { level: 1 })).toHaveClass(
-      'text-4xl',
+      'text-3xl',
       'font-medium',
     );
     expect(screen.getByRole('heading', { level: 1 })).not.toHaveClass('font-bold');
