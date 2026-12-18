@@ -83,7 +83,7 @@ export function SelectListbox({
       aria-multiselectable={multiple || undefined}
       aria-labelledby={labelledBy ?? labelId}
       aria-label={labelledBy || labelId ? undefined : ariaLabel}
-      className="d-ui-listbox max-h-[inherit] overflow-auto rounded-md bg-bg py-1 text-fg"
+      className="d-ui-listbox max-h-[inherit] overflow-auto rounded-card bg-surface-raised p-1 text-fg"
     >
       {beforeOptions && showOptions ? (
         <div className="border-b border-line-subtle py-1">{beforeOptions}</div>
@@ -186,7 +186,7 @@ function OptionRow({
       aria-disabled={option.disabled || undefined}
       data-active={active ? '' : undefined}
       className={cx(
-        'd-ui-option flex cursor-pointer items-center gap-2 px-3 py-2 text-sm',
+        'd-ui-option flex cursor-pointer items-center gap-2 rounded-inner px-3 py-2 text-sm',
         option.disabled && 'pointer-events-none opacity-50',
         active && !option.disabled && 'bg-surface-hover',
         selected && 'font-medium',

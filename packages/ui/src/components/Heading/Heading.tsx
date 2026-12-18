@@ -19,9 +19,11 @@ export type HeadingProps = HTMLAttributes<HTMLHeadingElement> & {
 };
 
 const sizeClass: Record<HeadingSize, string> = {
-  display: 'text-4xl tracking-tight',
-  title: 'text-2xl',
-  subtitle: 'text-xl',
+  // Design soft : titres plus grands mais moins marqués. Page 30, section 24,
+  // carte 18 px — la hiérarchie tient à la taille, pas au gras.
+  display: 'text-3xl tracking-[-0.015em]',
+  title: 'text-2xl tracking-[-0.01em]',
+  subtitle: 'text-lg',
   body: 'text-base',
 };
 

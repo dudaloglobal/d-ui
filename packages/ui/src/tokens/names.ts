@@ -11,6 +11,8 @@ export const tokenNames = {
   colorSurfaceMuted: '--d-ui-color-surface-muted',
   colorSurfaceHover: '--d-ui-color-surface-hover',
   colorSurfaceHeader: '--d-ui-color-surface-header',
+  colorSurfaceRaised: '--d-ui-color-surface-raised',
+  colorBrandSubtle: '--d-ui-color-brand-subtle',
   colorField: '--d-ui-color-field',
   colorFieldHover: '--d-ui-color-field-hover',
   colorLine: '--d-ui-color-line',
@@ -31,12 +33,22 @@ export const tokenNames = {
   colorInfo: '--d-ui-color-info',
   colorOnInfo: '--d-ui-color-on-info',
   fontSans: '--d-ui-font-sans',
+  radiusControl: '--d-ui-radius-control',
+  radiusXs: '--d-ui-radius-xs',
+  radiusInner: '--d-ui-radius-inner',
+  radiusCard: '--d-ui-radius-card',
+  radiusPanel: '--d-ui-radius-panel',
   radiusMd: '--d-ui-radius-md',
   zOverlay: '--d-ui-z-overlay',
   space1: '--d-ui-space-1',
   space2: '--d-ui-space-2',
   space3: '--d-ui-space-3',
   space4: '--d-ui-space-4',
+  overlay: '--d-ui-overlay',
+  shadowXs: '--d-ui-shadow-xs',
+  shadowSm: '--d-ui-shadow-sm',
+  shadowMd: '--d-ui-shadow-md',
+  shadowLg: '--d-ui-shadow-lg',
   shadowFocus: '--d-ui-shadow-focus',
 } as const;
 
@@ -47,6 +59,12 @@ export type BrandTokens = Partial<{
   brandHover: string;
   onBrand: string;
   focus: string;
+  /**
+   * Arrondi du tenant. Surcharge `--d-ui-radius-control`, d'où dérivent tous
+   * les autres rayons (xs, inner, card, panel). Ex. `'4px'` pour un tenant
+   * plus anguleux, `'12px'` pour un tenant plus rond.
+   */
+  radiusControl: string;
 }>;
 
 const brandToCss: Record<keyof BrandTokens, TokenName> = {
@@ -54,6 +72,7 @@ const brandToCss: Record<keyof BrandTokens, TokenName> = {
   brandHover: tokenNames.colorBrandHover,
   onBrand: tokenNames.colorOnBrand,
   focus: tokenNames.colorFocus,
+  radiusControl: tokenNames.radiusControl,
 };
 
 export function brandTokensToStyle(

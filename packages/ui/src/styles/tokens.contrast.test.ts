@@ -225,3 +225,159 @@ describe('tokens de couleur — WCAG 2.2 AA', () => {
     }
   }
 });
+
+/**
+ * Design soft (DS2, extension) : les états ne sont plus portés par un contour
+ * coloré mais par un aplat teinté — fond de l'état à 8 % (badge) sur `bg`,
+ * texte dans la couleur de l'état — et la couleur du lien se lit sur
+ * `brand-subtle` (principale à 10 %). Ces fonds sont calculés par `color-mix`,
+ * que le parseur ci-dessus ne sait pas lire : on les recompose ici.
+ *
+ * `focus` suit `--d-ui-color-focus` (et non la couleur principale brute) :
+ * on le vérifie sur les trois thèmes de tenant, dont un tenant très clair où
+ * la principale seule serait invisible. Voir SPEC design-soft et docs/tokens.md.
+ */
+type Rgb = [number, number, number];
+
+function rgb(hex: string): Rgb {
+  const normalized = hex.trim().replace('#', '');
+  const expanded =
+    normalized.length === 3
+      ? normalized
+          .split('')
+          .map((c) => c + c)
+          .join('')
+      : normalized;
+
+  if (!/^[0-9a-f]{6}$/i.test(expanded)) {
+    throw new Error(`Couleur non hexadécimale : "${hex}"`);
+  }
+
+  return [0, 2, 4].map((offset) =>
+    Number.parseInt(expanded.slice(offset, offset + 2), 16),
+  ) as Rgb;
+}
+
+function relativeLuminance([r, g, b]: Rgb): number {
+  return (
+    0.2126 * channel(r / 255) + 0.7152 * channel(g / 255) + 0.0722 * channel(b / 255)
+  );
+}
+
+function contrastRgb(a: Rgb, b: Rgb): number {
+  const first = relativeLuminance(a);
+  const second = relativeLuminance(b);
+
+  return (Math.max(first, second) + 0.05) / (Math.min(first, second) + 0.05);
+}
+
+/**
+ * `color-mix(in srgb, color percent%, base)` sur une `base` opaque : mélange
+ * linéaire des canaux sRGB encodés, sans requantification sur 8 bits (on reste
+ * en flottant pour coller aux valeurs mesurées sur la maquette).
+ */
+function mixOver(color: string, percent: number, base: string): Rgb {
+  const [fr, fg, fb] = rgb(color);
+  const [br, bg, bb] = rgb(base);
+  const weight = percent / 100;
+  const blend = (foreground: number, background: number) =>
+    foreground * weight + background * (1 - weight);
+
+  return [blend(fr, br), blend(fg, bg), blend(fb, bb)];
+}
+
+/** Lit un jeton requis : échoue clairement si le thème ne le déclare pas. */
+function need(tokens: Tokens, name: string): string {
+  const value = tokens[name];
+  if (value === undefined) {
+    throw new Error(`token manquant : ${name}`);
+  }
+  return value;
+}
+
+/**
+ * Thèmes de tenant éprouvés : le Dudalo par défaut (jetons), un tenant très
+ * clair (principale `#7dd3fc` trop pâle pour servir de `focus` ou de `link`,
+ * d'où un `link`/`focus` assombri) et un tenant très foncé.
+ */
+type TenantBrand = { name: string; brand: string; link: string; focus: string };
+
+function tenantsFor(themeName: 'light' | 'dark', tokens: Tokens): TenantBrand[] {
+  const dudalo: TenantBrand = {
+    name: 'Dudalo',
+    brand: need(tokens, '--d-ui-color-brand'),
+    link: need(tokens, '--d-ui-color-link'),
+    focus: need(tokens, '--d-ui-color-focus'),
+  };
+
+  const extra: TenantBrand[] =
+    themeName === 'light'
+      ? [
+          { name: 'tenant clair', brand: '#7dd3fc', link: '#0369a1', focus: '#0369a1' },
+          { name: 'tenant foncé', brand: '#1e3a8a', link: '#1e3a8a', focus: '#1e3a8a' },
+        ]
+      : [
+          { name: 'tenant clair', brand: '#7dd3fc', link: '#7dd3fc', focus: '#7dd3fc' },
+          { name: 'tenant foncé', brand: '#93c5fd', link: '#93c5fd', focus: '#93c5fd' },
+        ];
+
+  return [dudalo, ...extra];
+}
+
+const STATES = ['success', 'warning', 'danger', 'info'] as const;
+
+describe('design soft — aplats teintés, surface-raised et thèmes de tenant', () => {
+  for (const theme of THEMES) {
+    const bg = need(theme.tokens, '--d-ui-color-bg');
+    const canvas = need(theme.tokens, '--d-ui-color-canvas');
+    const raised = need(theme.tokens, '--d-ui-color-surface-raised');
+
+    it(`${theme.name} — surface-raised est déclarée`, () => {
+      expect(raised).toMatch(/^#[0-9a-f]{6}$/i);
+    });
+
+    // Badge : texte de l'état sur son aplat à 8 % sur `bg` (1.4.3 texte).
+    for (const state of STATES) {
+      it(`${theme.name} — badge ${state} : texte sur aplat 8 % ≥ 4.5:1`, () => {
+        const color = need(theme.tokens, `--d-ui-color-${state}`);
+        const ratio = contrastRgb(rgb(color), mixOver(color, 8, bg));
+        expect(
+          Number(ratio.toFixed(2)),
+          `${state} sur son aplat 8 % donne ${ratio.toFixed(2)}:1`,
+        ).toBeGreaterThanOrEqual(4.5);
+      });
+    }
+
+    // Texte et texte secondaire sur une surface flottante (menu, toast, modal).
+    for (const role of ['fg', 'fg-muted'] as const) {
+      it(`${theme.name} — ${role} sur surface-raised ≥ 4.5:1`, () => {
+        const ratio = contrastRgb(
+          rgb(need(theme.tokens, `--d-ui-color-${role}`)),
+          rgb(raised),
+        );
+        expect(Number(ratio.toFixed(2))).toBeGreaterThanOrEqual(4.5);
+      });
+    }
+
+    // Par thème de tenant : lien sur `brand-subtle` (1.4.3) et focus (1.4.11).
+    for (const tenant of tenantsFor(theme.name, theme.tokens)) {
+      it(`${theme.name} / ${tenant.name} — lien sur brand-subtle ≥ 4.5:1`, () => {
+        const ratio = contrastRgb(rgb(tenant.link), mixOver(tenant.brand, 10, bg));
+        expect(
+          Number(ratio.toFixed(2)),
+          `lien ${tenant.link} sur brand-subtle donne ${ratio.toFixed(2)}:1`,
+        ).toBeGreaterThanOrEqual(4.5);
+      });
+
+      it(`${theme.name} / ${tenant.name} — focus sur bg ≥ 3:1`, () => {
+        const ratio = contrastRgb(rgb(tenant.focus), rgb(bg));
+        expect(Number(ratio.toFixed(2))).toBeGreaterThanOrEqual(3);
+      });
+
+      it(`${theme.name} / ${tenant.name} — focus sur canvas ≥ 3:1`, () => {
+        const ratio = contrastRgb(rgb(tenant.focus), rgb(canvas));
+        expect(Number(ratio.toFixed(2))).toBeGreaterThanOrEqual(3);
+      });
+    }
+  }
+});

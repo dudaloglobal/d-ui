@@ -1,8 +1,10 @@
 /** French ArgTypes descriptions for Storybook Properties tables. */
-const cornerRadiusArgType = (defaultValue: 'md' | 'lg') => ({
+const cornerRadiusArgType = (
+  defaultValue: 'md' | 'lg' | 'control' | 'card' | 'panel',
+) => ({
   control: 'select' as const,
-  options: ['none', 'sm', 'md', 'lg', 'xl'],
-  description: `Arrondi des coins. Défaut : \`${defaultValue}\`.`,
+  options: ['none', 'sm', 'md', 'lg', 'xl', 'control', 'card', 'panel'],
+  description: `Arrondi des coins. Défaut : \`${defaultValue}\`. \`control\`, \`card\` et \`panel\` dérivent de l'arrondi du tenant.`,
 });
 
 const uiSizeArgType = {
@@ -26,9 +28,9 @@ const classNameArgType = {
 export const buttonArgTypes = {
   variant: {
     control: 'inline-radio' as const,
-    options: ['primary', 'secondary', 'ghost', 'destructive'],
+    options: ['primary', 'secondary', 'soft', 'ghost', 'destructive'],
     description:
-      'Emphase : `primary` (forte), `secondary` (moyenne), `ghost` (faible), `destructive` (irréversible). Une seule action forte par vue.',
+      'Emphase : `primary` (forte), `secondary` (moyenne), `soft` (action secondaire mise en avant, sur aplat teinté), `ghost` (faible), `destructive` (irréversible). Une seule action forte par vue.',
   },
   size: {
     control: 'inline-radio' as const,
@@ -346,7 +348,7 @@ export const tooltipArgTypes = {
 
 export const popoverArgTypes = {
   ...overlaySharedArgTypes,
-  radius: cornerRadiusArgType('md'),
+  radius: cornerRadiusArgType('card'),
   trapFocus: {
     control: 'boolean' as const,
     description:
@@ -400,7 +402,7 @@ export const dialogArgTypes = {
     description:
       'Bordure `border-line` autour du panneau. Défaut : sans bordure (LumApps).',
   },
-  radius: cornerRadiusArgType('lg'),
+  radius: cornerRadiusArgType('panel'),
   initialFocus: {
     control: { disable: true },
     description:
@@ -1608,7 +1610,7 @@ export const cardArgTypes = {
     description:
       '`horizontal` : média à gauche dès `sm`. En dessous, la carte redevient une colonne.',
   },
-  radius: cornerRadiusArgType('lg'),
+  radius: cornerRadiusArgType('card'),
   size: {
     ...uiSizeArgType,
     description: 'Densité des slots (padding). `m` par défaut.',

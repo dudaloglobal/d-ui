@@ -87,7 +87,7 @@ const footerPad: Record<CardSize, string> = {
 export function Card({
   href,
   as = 'article',
-  radius = 'lg',
+  radius = 'card',
   orientation = 'vertical',
   disabled = false,
   size = 'm',
@@ -101,7 +101,7 @@ export function Card({
   const buttonDisabled = as === 'button' && disabled;
   const tint = color === 'neutral' ? undefined : uiColorSoftStyle(color);
   const classNames = cx(
-    'flex overflow-hidden border border-line bg-bg text-start text-fg no-underline',
+    'flex overflow-hidden border border-line bg-bg text-start text-fg no-underline shadow-sm',
     orientation === 'horizontal' ? 'flex-col sm:flex-row sm:items-stretch' : 'flex-col',
     cornerRadiusClass[radius],
     interactive && interactiveClass,
@@ -189,11 +189,7 @@ export function CardFooter({ className, ...rest }: CardFooterProps) {
   return (
     <footer
       {...rest}
-      className={cx(
-        'mt-auto flex flex-wrap items-center border-t border-border-subtle',
-        footerPad[size],
-        className,
-      )}
+      className={cx('mt-auto flex flex-wrap items-center', footerPad[size], className)}
     />
   );
 }
@@ -204,7 +200,7 @@ export type CardTitleProps = Omit<HTMLAttributes<HTMLHeadingElement>, 'color'> &
 
 /** Titre de la carte. `h3` par défaut : la carte vit sous le titre de page. */
 export function CardTitle({ level = 3, className, ...rest }: CardTitleProps) {
-  return <Heading {...rest} level={level} size="body" bold className={className} />;
+  return <Heading {...rest} level={level} size="subtitle" className={className} />;
 }
 
 export type CardDescriptionProps = Omit<HTMLAttributes<HTMLParagraphElement>, 'color'>;

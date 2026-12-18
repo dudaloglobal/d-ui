@@ -26,6 +26,7 @@ export function EmptyState({
       title={title}
       description={description}
       icon={icon}
+      iconCircle
       illustration={illustration}
       actions={actions}
     />

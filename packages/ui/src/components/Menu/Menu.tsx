@@ -343,7 +343,7 @@ function MenuView({
       aria-disabled={disabled || undefined}
       {...nestedTriggerProps}
       className={cx(
-        'flex w-full items-center justify-between gap-6 rounded-sm font-sans font-medium text-fg',
+        'flex w-full items-center justify-between gap-6 rounded-inner font-sans font-medium text-fg',
         itemSizeClass[size],
         'bg-transparent text-start',
         'focus-visible:bg-surface-muted focus-visible:outline-none',
@@ -426,7 +426,7 @@ function MenuView({
       aria-labelledby={undefined}
       className={cx(
         portal.className,
-        'min-w-44 rounded-md border border-line bg-bg py-1 text-fg shadow-lg outline-none',
+        'min-w-44 rounded-card border border-line bg-surface-raised p-1 text-fg shadow-md outline-none',
         className,
       )}
     >
@@ -550,7 +550,7 @@ export const MenuItem = forwardRef<HTMLElement, MenuItemProps>(function MenuItem
   });
 
   const itemClassName = cx(
-    'flex w-full items-center gap-2 rounded-sm font-sans font-medium text-fg no-underline',
+    'flex w-full items-center gap-2 rounded-inner font-sans font-medium text-fg no-underline',
     itemSizeClass[surface.size],
     'bg-transparent text-start',
     'focus-visible:bg-surface-muted focus-visible:outline-none',

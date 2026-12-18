@@ -171,7 +171,7 @@ export function Drawer({
             style={{ overflow: 'clip' }}
             className={cx(
               portal.className,
-              'bg-black/70',
+              'bg-overlay',
               reducedMotion ? null : 'd-ui-dialog-overlay',
             )}
           >
@@ -190,7 +190,7 @@ export function Drawer({
                 aria-labelledby={hasTitle ? value.titleId : undefined}
                 aria-describedby={hasDescription ? value.descriptionId : undefined}
                 className={cx(
-                  'bg-bg text-fg absolute flex flex-col shadow-[0_8px_32px_rgb(0_0_0/0.2)] outline-none',
+                  'bg-surface-raised text-fg absolute flex flex-col shadow-lg outline-none',
                   sideClass[side],
                   horizontal ? widthClass[size] : heightClass[size],
                   reducedMotion ? null : slideClass[side],
