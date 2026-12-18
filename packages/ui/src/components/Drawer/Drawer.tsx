@@ -19,11 +19,7 @@ import { cx } from '../../lib/cx';
 import type { DialogSize } from '../Dialog/Dialog';
 import type { DialogContextValue } from '../Dialog/DialogContext';
 import { DialogFrame } from '../Dialog/DialogFrame';
-import {
-  overlayPortalProps,
-  useInheritedTheme,
-  usePrefersReducedMotion,
-} from '../floating';
+import { overlayPortalProps, usePortalTheme, usePrefersReducedMotion } from '../floating';
 
 /** Bord de l'écran auquel le panneau s'attache. `left` / `right` : bord physique. */
 export type DrawerSide = 'left' | 'right' | 'top' | 'bottom';
@@ -129,7 +125,7 @@ export function Drawer({
   const role = useRole(context, { role: 'dialog' });
   const { getFloatingProps } = useInteractions([dismiss, role]);
 
-  const theme = useInheritedTheme(anchor);
+  const { theme, style: portalStyle } = usePortalTheme(anchor);
   const portal = overlayPortalProps(theme);
   const reducedMotion = usePrefersReducedMotion();
 
@@ -168,7 +164,7 @@ export function Drawer({
           <FloatingOverlay
             lockScroll
             data-d-ui-theme={portal['data-d-ui-theme']}
-            style={{ overflow: 'clip' }}
+            style={{ overflow: 'clip', ...portalStyle }}
             className={cx(
               portal.className,
               'bg-overlay',

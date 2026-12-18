@@ -14,6 +14,8 @@ export const dialogRadiusBottomClass: Record<DialogRadius, string> = {
   md: 'rounded-b-md',
   lg: 'rounded-b-lg',
   xl: 'rounded-b-xl',
+  xs: 'rounded-b-xs',
+  inner: 'rounded-b-inner',
   control: 'rounded-b-control',
   card: 'rounded-b-card',
   panel: 'rounded-b-panel',

@@ -381,3 +381,39 @@ describe('design soft — aplats teintés, surface-raised et thèmes de tenant',
     }
   }
 });
+
+/**
+ * Les jetons dérivés d'un thème (aplat `brand-subtle`, halo de focus, rayons)
+ * doivent s'appliquer en clair ET en sombre. Une propriété custom est
+ * substituée là où elle est déclarée : si elle ne l'était que dans le bloc
+ * clair (`:root, [data-d-ui-theme='light']`), un sous-arbre sombre garderait sa
+ * valeur claire. On vérifie donc qu'elles vivent sur un sélecteur thémé
+ * universel (`:root, [data-d-ui-theme]`), qui atteint les deux thèmes.
+ */
+describe('design soft — jetons dérivés déclarés pour les deux thèmes', () => {
+  const universal = rules.find(
+    (rule) =>
+      rule.selector.includes('[data-d-ui-theme]') && !rule.selector.includes("='"),
+  );
+
+  const derivedTokens = [
+    '--d-ui-color-brand-subtle',
+    '--d-ui-shadow-focus',
+    '--d-ui-radius-control',
+    '--d-ui-radius-xs',
+    '--d-ui-radius-inner',
+    '--d-ui-radius-card',
+    '--d-ui-radius-panel',
+    '--d-ui-radius-md',
+  ];
+
+  it('déclare un sélecteur thémé universel (`:root, [data-d-ui-theme]`)', () => {
+    expect(universal, 'règle `:root, [data-d-ui-theme]` introuvable').toBeDefined();
+  });
+
+  for (const token of derivedTokens) {
+    it(`${token} vit sur le sélecteur universel, pas seulement en clair`, () => {
+      expect(universal?.tokens[token]).toBeDefined();
+    });
+  }
+});

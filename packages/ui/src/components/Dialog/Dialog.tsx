@@ -17,11 +17,7 @@ import {
   type ReactNode,
 } from 'react';
 import { cx } from '../../lib/cx';
-import {
-  overlayPortalProps,
-  useInheritedTheme,
-  usePrefersReducedMotion,
-} from '../floating';
+import { overlayPortalProps, usePortalTheme, usePrefersReducedMotion } from '../floating';
 import {
   dialogRadiusClass,
   type DialogContextValue,
@@ -122,7 +118,7 @@ export function Dialog({
   const role = useRole(context, { role: alert ? 'alertdialog' : 'dialog' });
   const { getFloatingProps } = useInteractions([dismiss, role]);
 
-  const theme = useInheritedTheme(anchor);
+  const { theme, style: portalStyle } = usePortalTheme(anchor);
   const portal = overlayPortalProps(theme);
   const reducedMotion = usePrefersReducedMotion();
 
@@ -162,6 +158,7 @@ export function Dialog({
           <FloatingOverlay
             lockScroll
             data-d-ui-theme={portal['data-d-ui-theme']}
+            style={portalStyle}
             className={cx(
               portal.className,
               'grid place-items-center overflow-y-auto p-4',

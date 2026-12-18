@@ -29,7 +29,7 @@ import {
   OVERLAY_ARROW_WIDTH,
   OVERLAY_PADDING,
   overlayPortalProps,
-  useInheritedTheme,
+  usePortalTheme,
   usePrefersReducedMotion,
   type OverlayPlacement,
 } from '../floating';
@@ -52,7 +52,7 @@ export type TooltipProps = {
   delayMs?: number;
   /** Empêche l’ouverture. */
   disabled?: boolean;
-  /** Arrondi des coins du panneau. Défaut : `md`. */
+  /** Arrondi des coins du panneau. Défaut : `inner` (arrondi intérieur, 6 px). */
   radius?: TooltipRadius;
   className?: string;
 };
@@ -68,7 +68,7 @@ export function Tooltip({
   onOpenChange,
   delayMs = DEFAULT_DELAY_MS,
   disabled = false,
-  radius = 'md',
+  radius = 'inner',
   className,
 }: TooltipProps) {
   const tooltipId = useId();
@@ -97,7 +97,7 @@ export function Tooltip({
     ],
     whileElementsMounted: autoUpdate,
   });
-  const theme = useInheritedTheme(referenceEl);
+  const { theme, style: portalStyle } = usePortalTheme(referenceEl);
   const portal = overlayPortalProps(theme);
   const hoverDelay = reducedMotion ? 0 : delayMs;
 
@@ -140,7 +140,7 @@ export function Tooltip({
         <FloatingPortal>
           <div
             ref={refs.setFloating}
-            style={floatingStyles}
+            style={{ ...floatingStyles, ...portalStyle }}
             {...getFloatingProps()}
             {...portal}
             id={tooltipId}

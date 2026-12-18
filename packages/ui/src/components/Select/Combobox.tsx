@@ -197,6 +197,7 @@ export function Combobox({
     getReferenceProps,
     getFloatingProps,
     portal,
+    portalStyle,
     setReference,
   } = useSelectOverlay(open, (next) => {
     setOpen(next);
@@ -446,7 +447,7 @@ export function Combobox({
         <FloatingPortal>
           <div
             ref={refs.setFloating}
-            style={floatingStyles}
+            style={{ ...floatingStyles, ...portalStyle }}
             {...getFloatingProps()}
             {...portal}
             className={portal.className}

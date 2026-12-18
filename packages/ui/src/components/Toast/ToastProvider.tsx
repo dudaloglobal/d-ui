@@ -10,11 +10,7 @@ import {
   type ReactNode,
 } from 'react';
 import { cx } from '../../lib/cx';
-import {
-  overlayPortalProps,
-  useInheritedTheme,
-  usePrefersReducedMotion,
-} from '../floating';
+import { overlayPortalProps, usePortalTheme, usePrefersReducedMotion } from '../floating';
 import { Notification } from '../Notification/Notification';
 import type { FeedbackVariant } from '../feedback/feedbackSurface';
 import {
@@ -82,7 +78,7 @@ export function ToastProvider({
   className,
 }: ToastProviderProps) {
   const hostRef = useRef<HTMLDivElement>(null);
-  const theme = useInheritedTheme(hostRef.current);
+  const { theme, style: portalStyle } = usePortalTheme(hostRef.current);
   const reducedMotion = usePrefersReducedMotion();
   const timersRef = useRef<Map<string, ReturnType<typeof setTimeout>>>(new Map());
   const reducer = useMemo(() => createToastQueueReducer(maxVisible), [maxVisible]);
@@ -167,6 +163,7 @@ export function ToastProvider({
       <FloatingPortal>
         <div
           {...portal}
+          style={portalStyle}
           aria-label={label}
           aria-live="polite"
           aria-relevant="additions"

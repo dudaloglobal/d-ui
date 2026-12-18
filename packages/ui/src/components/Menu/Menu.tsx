@@ -45,7 +45,7 @@ import { cx } from '../../lib/cx';
 import {
   OVERLAY_PADDING,
   overlayPortalProps,
-  useInheritedTheme,
+  usePortalTheme,
   type OverlayPlacement,
 } from '../floating';
 
@@ -225,7 +225,7 @@ function MenuView({
     ],
     whileElementsMounted: autoUpdate,
   });
-  const theme = useInheritedTheme(referenceEl);
+  const { theme, style: portalStyle } = usePortalTheme(referenceEl);
   const portal = overlayPortalProps(theme);
 
   const hover = useHover(context, {
@@ -419,7 +419,7 @@ function MenuView({
     <div
       ref={refs.setFloating}
       id={menuId}
-      style={floatingStyles}
+      style={{ ...floatingStyles, ...portalStyle }}
       {...getFloatingProps()}
       {...portal}
       aria-label={label}

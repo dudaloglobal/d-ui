@@ -215,8 +215,8 @@ export const docsCopy = {
     },
     brand: { fr: 'Surcharge de marque', en: 'Brand override' },
     brandBody: {
-      fr: '`tokens` écrit `--d-ui-color-brand`, `--d-ui-color-brand-hover`, `--d-ui-color-on-brand` et `--d-ui-color-focus` en style inline. C’est le white-label : pas de nouveau nom de token, seulement des valeurs.',
-      en: '`tokens` writes `--d-ui-color-brand`, `--d-ui-color-brand-hover`, `--d-ui-color-on-brand` and `--d-ui-color-focus` as inline style. That is white-label: no new token names, only values.',
+      fr: '`tokens` écrit `--d-ui-color-brand`, `--d-ui-color-brand-hover`, `--d-ui-color-on-brand`, `--d-ui-color-focus` et `--d-ui-radius-control` en style inline. C’est le white-label : pas de nouveau nom de token, seulement des valeurs.',
+      en: '`tokens` writes `--d-ui-color-brand`, `--d-ui-color-brand-hover`, `--d-ui-color-on-brand`, `--d-ui-color-focus` and `--d-ui-radius-control` as inline style. That is white-label: no new token names, only values.',
     },
     a11yBody: {
       fr: 'Le thème n’est pas un widget. Le contraste des paires token doit rester AA en clair **et** en sombre (`docs/tokens.md`). Un override `brand` trop clair sur `on-brand` casse 1.4.3 — c’est à l’app de garder le rapport. `color-scheme` est posé sur `.d-ui-root` pour que les contrôles natifs (scrollbars, inputs) suivent le thème.',
@@ -231,8 +231,8 @@ export const docsCopy = {
       en: '`mode="system"` until a stored preference exists',
     },
     doTokens: {
-      fr: '`tokens={{ brand, brandHover, onBrand, focus }}` pour un client white-label',
-      en: '`tokens={{ brand, brandHover, onBrand, focus }}` for a white-label client',
+      fr: '`tokens={{ brand, brandHover, onBrand, focus, radiusControl }}` pour un client white-label',
+      en: '`tokens={{ brand, brandHover, onBrand, focus, radiusControl }}` for a white-label client',
     },
     dontDocument: {
       fr: 'Écrire `data-d-ui-theme` à la main sur `document.documentElement`',
@@ -279,8 +279,8 @@ export const docsCopy = {
       en: 'Document contrast if it is a text / background pair (`docs/tokens.md`).',
     },
     whiteLabel: {
-      fr: 'White-label : passer `tokens` à `ThemeProvider` (`brand`, `brandHover`, `onBrand`, `focus`). Cela n’ajoute pas de nouveaux noms, ça surcharge les valeurs.',
-      en: 'White-label: pass `tokens` to `ThemeProvider` (`brand`, `brandHover`, `onBrand`, `focus`). That does not add new names, it overrides values.',
+      fr: 'White-label : passer `tokens` à `ThemeProvider` (`brand`, `brandHover`, `onBrand`, `focus`, `radiusControl`). `radiusControl` surcharge l’arrondi de contrôle du tenant, dont tous les autres rayons dérivent. Cela n’ajoute pas de nouveaux noms, ça surcharge les valeurs.',
+      en: 'White-label: pass `tokens` to `ThemeProvider` (`brand`, `brandHover`, `onBrand`, `focus`, `radiusControl`). `radiusControl` overrides the tenant control radius that every other radius derives from. That does not add new names, it overrides values.',
     },
     contrast: { fr: 'Contraste', en: 'Contrast' },
     contrastBody: {

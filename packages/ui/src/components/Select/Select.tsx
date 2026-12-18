@@ -117,6 +117,7 @@ export function Select({
     getReferenceProps,
     getFloatingProps,
     portal,
+    portalStyle,
     setReference,
   } = useSelectOverlay(open, setOpen);
 
@@ -277,7 +278,7 @@ export function Select({
         <FloatingPortal>
           <div
             ref={refs.setFloating}
-            style={floatingStyles}
+            style={{ ...floatingStyles, ...portalStyle }}
             {...getFloatingProps()}
             {...portal}
             className={portal.className}

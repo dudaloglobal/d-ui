@@ -29,7 +29,7 @@ import {
   OVERLAY_ARROW_WIDTH,
   OVERLAY_PADDING,
   overlayPortalProps,
-  useInheritedTheme,
+  usePortalTheme,
   type OverlayPlacement,
 } from '../floating';
 
@@ -107,7 +107,7 @@ export function Popover({
     ],
     whileElementsMounted: autoUpdate,
   });
-  const theme = useInheritedTheme(referenceEl);
+  const { theme, style: portalStyle } = usePortalTheme(referenceEl);
   const portal = overlayPortalProps(theme);
 
   const click = useClick(context, { enabled: !disabled });
@@ -131,7 +131,7 @@ export function Popover({
   const panel = (
     <div
       ref={refs.setFloating}
-      style={floatingStyles}
+      style={{ ...floatingStyles, ...portalStyle }}
       {...getFloatingProps()}
       {...portal}
       {...(!trapFocus && (ariaLabel || ariaLabelledBy)
