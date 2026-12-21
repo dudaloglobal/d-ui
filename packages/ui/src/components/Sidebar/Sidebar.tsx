@@ -20,7 +20,7 @@ import {
 import { VisuallyHidden } from '../../a11y/VisuallyHidden';
 import { cx } from '../../lib/cx';
 import { IconButton } from '../Button/IconButton';
-import { overlayPortalProps, useInheritedTheme } from '../floating';
+import { overlayPortalProps, usePortalTheme } from '../floating';
 
 export type SidebarSize = 'sm' | 'md';
 
@@ -252,7 +252,7 @@ export function Sidebar({
   );
 
   const [host, setHost] = useState<Element | null>(null);
-  const theme = useInheritedTheme(host);
+  const { theme, style: portalStyle } = usePortalTheme(host);
   const portal = overlayPortalProps(theme);
   const { refs, context } = useFloating({
     open: overlay ? open : false,
@@ -303,6 +303,7 @@ export function Sidebar({
             ref={refs.setFloating}
             {...getFloatingProps()}
             {...portal}
+            style={portalStyle}
             aria-label={label}
             className={cx(portal.className, 'fixed inset-0 z-50 outline-none')}
           >

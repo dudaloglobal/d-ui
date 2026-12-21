@@ -17,11 +17,7 @@ import {
   type ReactNode,
 } from 'react';
 import { cx } from '../../lib/cx';
-import {
-  overlayPortalProps,
-  useInheritedTheme,
-  usePrefersReducedMotion,
-} from '../floating';
+import { overlayPortalProps, usePortalTheme, usePrefersReducedMotion } from '../floating';
 import {
   dialogRadiusClass,
   type DialogContextValue,
@@ -97,7 +93,7 @@ export function Dialog({
   dismissLabel = 'Fermer',
   processing = false,
   bordered = false,
-  radius = 'lg',
+  radius = 'panel',
   initialFocus,
   children,
   className,
@@ -122,7 +118,7 @@ export function Dialog({
   const role = useRole(context, { role: alert ? 'alertdialog' : 'dialog' });
   const { getFloatingProps } = useInteractions([dismiss, role]);
 
-  const theme = useInheritedTheme(anchor);
+  const { theme, style: portalStyle } = usePortalTheme(anchor);
   const portal = overlayPortalProps(theme);
   const reducedMotion = usePrefersReducedMotion();
 
@@ -162,10 +158,11 @@ export function Dialog({
           <FloatingOverlay
             lockScroll
             data-d-ui-theme={portal['data-d-ui-theme']}
+            style={portalStyle}
             className={cx(
               portal.className,
               'grid place-items-center overflow-y-auto p-4',
-              'bg-black/70',
+              'bg-overlay',
               reducedMotion ? null : 'd-ui-dialog-overlay',
             )}
           >
@@ -183,7 +180,7 @@ export function Dialog({
                 aria-describedby={hasDescription ? value.descriptionId : undefined}
                 aria-busy={processing || undefined}
                 className={cx(
-                  'bg-bg text-fg relative flex w-full flex-col shadow-[0_8px_32px_rgb(0_0_0/0.2)]',
+                  'bg-surface-raised text-fg relative flex w-full flex-col shadow-lg',
                   'max-h-[calc(100dvh-2rem)] outline-none',
                   dialogRadiusClass[radius],
                   bordered ? 'border border-line' : null,

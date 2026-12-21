@@ -145,7 +145,9 @@ export function Avatar({
         className={cx(
           'inline-flex size-full items-center justify-center overflow-hidden',
           'font-medium select-none',
-          uiColorSolidClass[color],
+          // Design soft : le portrait neutre pose un aplat `brand-subtle` et
+          // l'encre `link` ; une couleur explicite garde son aplat plein.
+          color === 'neutral' ? 'bg-brand-subtle text-link' : uiColorSolidClass[color],
           square ? 'rounded-md' : 'rounded-full',
         )}
       >

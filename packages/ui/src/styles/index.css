@@ -17,6 +17,9 @@
   --color-surface-muted: var(--d-ui-color-surface-muted);
   --color-surface-hover: var(--d-ui-color-surface-hover);
   --color-surface-header: var(--d-ui-color-surface-header);
+  --color-surface-raised: var(--d-ui-color-surface-raised);
+  --color-brand-subtle: var(--d-ui-color-brand-subtle);
+  --color-overlay: var(--d-ui-overlay);
   --color-field: var(--d-ui-color-field);
   --color-field-hover: var(--d-ui-color-field-hover);
   --color-line: var(--d-ui-color-line);
@@ -37,7 +40,16 @@
   --color-info: var(--d-ui-color-info);
   --color-on-info: var(--d-ui-color-on-info);
   --font-sans: var(--d-ui-font-sans);
+  --radius-control: var(--d-ui-radius-control);
+  --radius-xs: var(--d-ui-radius-xs);
+  --radius-inner: var(--d-ui-radius-inner);
+  --radius-card: var(--d-ui-radius-card);
+  --radius-panel: var(--d-ui-radius-panel);
   --radius-md: var(--d-ui-radius-md);
+  --shadow-xs: var(--d-ui-shadow-xs);
+  --shadow-sm: var(--d-ui-shadow-sm);
+  --shadow-md: var(--d-ui-shadow-md);
+  --shadow-lg: var(--d-ui-shadow-lg);
 }
 
 .d-ui-root {
@@ -274,7 +286,7 @@
 }
 
 .d-ui-popover-arrow {
-  fill: var(--d-ui-color-bg);
+  fill: var(--d-ui-color-surface-raised);
   stroke: var(--d-ui-color-line);
 }
 
@@ -329,11 +341,7 @@
 
 .d-ui-listbox {
   border: 0;
-  box-shadow: 0 2px 8px 0 rgb(15 23 42 / 0.2);
-}
-
-.d-ui-overlay[data-d-ui-theme='dark'] .d-ui-listbox {
-  box-shadow: 0 2px 8px 0 rgb(0 0 0 / 0.45);
+  box-shadow: var(--d-ui-shadow-md);
 }
 
 .d-ui-option[data-active] {

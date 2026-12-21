@@ -67,7 +67,7 @@ export function Notification({
       {...rest}
       role="alert"
       className={cx(
-        'flex max-w-md min-h-[3.25rem] items-center overflow-hidden rounded text-start',
+        'flex max-w-md min-h-[3.25rem] items-center overflow-hidden rounded-card border border-line text-start',
         className,
       )}
       style={{ ...feedbackNotificationShellStyle(), ...style }}

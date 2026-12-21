@@ -45,9 +45,10 @@ describe('frameClass', () => {
     disabled: false,
   };
 
-  it('uses the compact filled chrome, not a tall outlined box', () => {
+  it('uses the compact white field chrome, not a tall outlined box', () => {
     const single = frameClass(base);
-    expect(single).toContain('bg-field');
+    expect(single).toContain('bg-bg');
+    expect(single).toContain('ring-line-control');
     expect(single).toContain('min-h-9');
     expect(single).not.toContain('min-h-24');
 
@@ -62,7 +63,10 @@ describe('frameClass', () => {
     expect(frameClass({ ...base, invalid: true })).toContain('ring-danger');
     expect(frameClass({ ...base, valid: true })).toContain('ring-success');
     expect(frameClass({ ...base, valid: true, invalid: true })).toContain('ring-danger');
-    expect(frameClass({ ...base, disabled: true })).toContain('opacity-50');
+    const disabled = frameClass({ ...base, disabled: true });
+    expect(disabled).toContain('bg-surface-muted');
+    expect(disabled).toContain('text-fg-disabled');
+    expect(disabled).toContain('pointer-events-none');
   });
 
   it('uses a soft focus glow only when focusShadow is set', () => {

@@ -29,7 +29,7 @@ import {
   OVERLAY_ARROW_WIDTH,
   OVERLAY_PADDING,
   overlayPortalProps,
-  useInheritedTheme,
+  usePortalTheme,
   type OverlayPlacement,
 } from '../floating';
 
@@ -77,7 +77,7 @@ export function Popover({
   disabled = false,
   arrow: arrowEnabled = true,
   unstyled = false,
-  radius = 'md',
+  radius = 'card',
   className,
   'aria-label': ariaLabel,
   'aria-labelledby': ariaLabelledBy,
@@ -107,7 +107,7 @@ export function Popover({
     ],
     whileElementsMounted: autoUpdate,
   });
-  const theme = useInheritedTheme(referenceEl);
+  const { theme, style: portalStyle } = usePortalTheme(referenceEl);
   const portal = overlayPortalProps(theme);
 
   const click = useClick(context, { enabled: !disabled });
@@ -131,7 +131,7 @@ export function Popover({
   const panel = (
     <div
       ref={refs.setFloating}
-      style={floatingStyles}
+      style={{ ...floatingStyles, ...portalStyle }}
       {...getFloatingProps()}
       {...portal}
       {...(!trapFocus && (ariaLabel || ariaLabelledBy)
@@ -140,7 +140,8 @@ export function Popover({
       id={panelId}
       className={cx(
         portal.className,
-        !unstyled && 'max-w-sm border border-line bg-bg px-3 py-3 text-fg shadow-lg',
+        !unstyled &&
+          'max-w-sm border border-line bg-surface-raised px-3 py-3 text-fg shadow-md',
         cornerRadiusClass[radius],
         'outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-bg',
         className,

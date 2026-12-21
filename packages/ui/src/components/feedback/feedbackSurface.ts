@@ -27,9 +27,10 @@ export function feedbackIconClass(variant: FeedbackVariant): string {
 
 export function feedbackSurfaceStyle(variant: FeedbackVariant): CSSProperties {
   const token = TOKEN[variant];
+  // Design soft : aplat teinté à 9 % sur le fond, sans contour — l'état se lit
+  // à la couleur de l'aplat et à l'icône, plus à un filet coloré.
   return {
-    backgroundColor: `color-mix(in srgb, var(${token}) 10%, var(--d-ui-color-bg))`,
-    borderColor: `color-mix(in srgb, var(${token}) 35%, var(--d-ui-color-border-subtle))`,
+    backgroundColor: `color-mix(in srgb, var(${token}) 9%, var(--d-ui-color-bg))`,
   };
 }
 
@@ -44,11 +45,14 @@ const ON_TOKEN: Record<FeedbackVariant, string> = {
   danger: '--d-ui-color-on-danger',
 };
 
-/** LumApps Notification : fond blanc + ombre (pas de fond teinté Message). */
+/**
+ * Notification : surface flottante du design soft — `surface-raised` (en
+ * sombre, une surface plus claire porte le relief) et ombre douce `shadow-md`.
+ */
 export function feedbackNotificationShellStyle(): CSSProperties {
   return {
-    backgroundColor: 'var(--d-ui-color-bg)',
-    boxShadow: '0 4px 16px rgb(0 0 0 / 0.2)',
+    backgroundColor: 'var(--d-ui-color-surface-raised)',
+    boxShadow: 'var(--d-ui-shadow-md)',
   };
 }
 

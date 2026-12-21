@@ -85,8 +85,14 @@ function tagClassName({
     tagSizeClass[size],
     appearance === 'solid' &&
       (hue === 'neutral' ? 'bg-fg text-bg' : uiColorSolidClass[hue]),
-    appearance === 'soft' && (hue === 'neutral' ? 'bg-surface-muted' : undefined),
-    appearance === 'soft' && uiColorInkClass[hue],
+    // Design soft : état sans contour, aplat teinté + encre de l'état ;
+    // neutre sur `surface-muted`/`fg-muted` ; marque sur `brand-subtle`/`link`.
+    appearance === 'soft' &&
+      (hue === 'neutral'
+        ? 'bg-surface-muted text-fg-muted'
+        : hue === 'brand'
+          ? 'bg-brand-subtle text-link'
+          : uiColorInkClass[hue]),
     appearance === 'outline' && 'border bg-transparent',
     appearance === 'outline' &&
       (hue === 'neutral'
@@ -102,7 +108,12 @@ function tagSoftStyle(
   variant: TagVariant,
 ): { backgroundColor: string } | undefined {
   if (appearance !== 'soft') return undefined;
-  return uiColorSoftStyle(color ?? variantColor(variant));
+  const hue = color ?? variantColor(variant);
+  // `neutral` (surface-muted) et `brand` (brand-subtle) sont portés par des
+  // classes ; les états prennent un aplat à 8 %, le seuil de contraste retenu
+  // pour le design soft (12 % faisait tomber le succès sous 4.5:1).
+  if (hue === 'neutral' || hue === 'brand') return undefined;
+  return uiColorSoftStyle(hue, 8);
 }
 
 /**

@@ -47,22 +47,22 @@ export function frameClass({
   focusShadow?: boolean;
 }): string {
   return cx(
-    'flex w-full min-w-0 gap-2 rounded px-3 text-sm leading-5 text-fg',
-    'bg-field ring-1 ring-inset ring-line-control',
+    'flex w-full min-w-0 gap-2 rounded-control px-3 text-sm leading-5',
+    'ring-1 ring-inset',
     multiline ? 'items-start py-2' : cx('items-center', inputHeightClass[size]),
-    invalid
-      ? 'ring-2 ring-danger'
-      : valid
-        ? 'ring-2 ring-success'
-        : cx(
-            'focus-within:bg-transparent focus-within:ring-2 focus-within:ring-focus',
-            focusShadow && 'focus-within:shadow-[var(--d-ui-shadow-focus)]',
-          ),
-    !disabled &&
-      !invalid &&
-      !valid &&
-      'hover:bg-field-hover hover:ring-line-control-hover',
-    disabled && 'pointer-events-none opacity-50',
+    // Champ blanc, contour `line-control` conservé à 3:1 ; en erreur, un halo
+    // teinté remplace l'ombre d'élévation ; désactivé, l'aplat `surface-muted`.
+    disabled
+      ? 'pointer-events-none bg-surface-muted text-fg-disabled ring-line'
+      : invalid
+        ? 'bg-bg text-fg ring-2 ring-danger shadow-[0_0_0_3px_color-mix(in_srgb,var(--d-ui-color-danger)_18%,transparent)]'
+        : valid
+          ? 'bg-bg text-fg shadow-xs ring-2 ring-success'
+          : cx(
+              'bg-bg text-fg shadow-xs ring-line-control hover:ring-line-control-hover',
+              'focus-within:ring-2 focus-within:ring-focus',
+              focusShadow && 'focus-within:shadow-[var(--d-ui-shadow-focus)]',
+            ),
   );
 }
 

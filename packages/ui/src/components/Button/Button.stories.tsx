@@ -275,6 +275,31 @@ export const LowEmphasis: Story = {
   ),
 };
 
+export const Soft: Story = {
+  name: 'Teinté (soft)',
+  parameters: componentSource(
+    "import { Button } from '@dudaloglobal/d-ui';",
+    `<Button variant="soft">Partager</Button>
+<Button variant="soft" disabled>
+  Désactivé
+</Button>
+<Button variant="soft" loading>
+  Relance en cours
+</Button>
+<Button variant="soft" icon={plus}>
+  Relancer
+</Button>`,
+    plusIconSource,
+  ),
+  render: (_, { globals }) => (
+    <EmphasisUseCases
+      copy={buttonCopy(docsLocale(globals.locale))}
+      variant="soft"
+      includeSplit={false}
+    />
+  ),
+};
+
 export const Destructive: Story = {
   name: 'Action irréversible',
   parameters: componentSource(

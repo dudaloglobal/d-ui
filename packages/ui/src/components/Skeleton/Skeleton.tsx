@@ -38,7 +38,8 @@ export type SkeletonProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'> & {
 const shapeClass: Record<SkeletonShape, string> = {
   rect: 'rounded-md',
   circle: 'aspect-square rounded-full',
-  text: 'h-[1em] rounded',
+  // Design soft : les barres de texte sont des pilules.
+  text: 'h-[1em] rounded-full',
 };
 
 function length(value: number | string | undefined): string | undefined {

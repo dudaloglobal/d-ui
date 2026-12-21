@@ -92,9 +92,9 @@ describe('Textarea', () => {
     expect(area).toHaveValue('Ligne 1\nLigne 2');
   });
 
-  it('uses compact filled chrome instead of a tall outlined box', () => {
+  it('uses compact white chrome instead of a tall outlined box', () => {
     const { container } = render(<Textarea label="Commentaire" />);
-    const frame = container.querySelector('.bg-field');
+    const frame = container.querySelector('.bg-bg');
     expect(frame).toHaveClass('py-2', 'items-start');
     expect(frame).not.toHaveClass('min-h-24');
   });

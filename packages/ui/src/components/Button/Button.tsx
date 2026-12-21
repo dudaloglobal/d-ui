@@ -8,7 +8,7 @@ import { VisuallyHidden } from '../../a11y/VisuallyHidden';
 import { cx } from '../../lib/cx';
 import { cornerRadiusClass, type CornerRadius } from '../../lib/cornerRadius';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'destructive';
+export type ButtonVariant = 'primary' | 'secondary' | 'soft' | 'ghost' | 'destructive';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 export type ButtonIconPosition = 'start' | 'end';
 export type ButtonLoadingIndicator = 'spinner' | 'bounce';
@@ -16,8 +16,10 @@ export type ButtonRadius = CornerRadius;
 
 type ButtonOwn = {
   /**
-   * Emphase. `"primary"` est forte, `"secondary"` moyenne, `"ghost"` faible,
-   * `"destructive"` irréversible. Une seule action forte par vue.
+   * Emphase. `"primary"` est forte, `"secondary"` moyenne, `"soft"` met en
+   * avant une action secondaire sur un aplat teinté (Partager, Relancer),
+   * `"ghost"` faible, `"destructive"` irréversible. Une seule action forte
+   * par vue.
    */
   variant?: ButtonVariant;
   /** `"sm"` si l’espace est contraint. `"md"` par défaut. `"lg"` pour les actions aérées. */
@@ -63,9 +65,10 @@ export type ButtonProps = ButtonOwn &
   };
 
 const variantClass: Record<ButtonVariant, string> = {
-  primary: 'bg-brand text-on-brand hover:bg-brand-hover',
+  primary: 'bg-brand text-on-brand shadow-xs hover:bg-brand-hover',
   secondary:
-    'bg-surface-muted text-fg border border-line-control hover:border-line-control-hover hover:bg-surface-hover',
+    'bg-bg text-fg border border-line shadow-xs hover:border-line-control hover:bg-surface-muted',
+  soft: 'bg-brand-subtle text-link hover:bg-[color-mix(in_srgb,var(--d-ui-color-brand)_20%,var(--d-ui-color-bg))]',
   ghost: 'bg-transparent text-fg hover:bg-surface-muted',
   destructive: 'bg-danger text-on-danger hover:brightness-95',
 };
