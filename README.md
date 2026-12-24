@@ -8,9 +8,11 @@ Les apps consommatrices dépendent de :
 
 1. l’API React (`Button`, `ThemeProvider`, `SkipLink`, …)
 2. les variables CSS `--d-ui-*`
-3. `import '@dudaloglobal/d-ui/styles.css'`
+3. une feuille CSS, au choix (jamais les deux) :
+   - `@dudaloglobal/d-ui/styles.css` : les jetons **et** les styles de composants, la classe `.d-ui-root` et la police appliquée ;
+   - `@dudaloglobal/d-ui/tokens.css` : les jetons seuls (`--d-ui-*`), sans styles de composants, sans `.d-ui-root`, sans police appliquée — pour une app qui ne veut que les variables (couleurs, police, rayons…) et garde son propre style, comme dudalo-web et lms-web.
 
-Les classes Tailwind internes ne font **pas** partie du contrat.
+Les classes Tailwind internes ne font **pas** partie du contrat. Les valeurs du thème sombre ne s’appliquent que sous un élément portant `data-d-ui-theme="dark"`.
 
 Usage : [docs/consume.md](./docs/consume.md). Tokens : [docs/tokens.md](./docs/tokens.md).
 
