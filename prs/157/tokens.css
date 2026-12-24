@@ -1,0 +1,136 @@
+:root,
+[data-d-ui-theme='light'] {
+  --d-ui-color-bg: #ffffff;
+  /* Fond de page, derrière les cartes et les surfaces. */
+  --d-ui-color-canvas: #fafafa;
+  --d-ui-color-fg: #27272a;
+  /* Texte secondaire : hiérarchie visuelle, jamais en dessous de 4.5:1. */
+  --d-ui-color-fg-muted: #6b6b74;
+  --d-ui-color-fg-disabled: #a1a1aa;
+  --d-ui-color-brand: #0f5c4c;
+  --d-ui-color-brand-hover: #0c4a3e;
+  --d-ui-color-on-brand: #ffffff;
+  --d-ui-color-surface-muted: #f4f4f5;
+  --d-ui-color-surface-hover: #e4e4e7;
+  /* Aplat d'en-tête de tableau : plus de ligne foncée sous l'en-tête. */
+  --d-ui-color-surface-header: #f6f6f7;
+  --d-ui-color-field: rgba(24, 24, 27, 0.03);
+  --d-ui-color-field-hover: rgba(24, 24, 27, 0.12);
+  /* Contour de surface (carte, tableau, puce, menu, modal). Décoratif : hors 1.4.11. */
+  --d-ui-color-line: #e4e4e7;
+  /* Séparateurs de lignes et de sections. Décoratif : hors 1.4.11. */
+  --d-ui-color-line-subtle: #efeff1;
+  /* Frontière de contrôle au repos (champ, liste, bouton secondaire). 1.4.11 : >= 3:1. */
+  --d-ui-color-line-control: #8a8a93;
+  /* Même contrôle au survol : un cran plus marqué, toujours >= 3:1. */
+  --d-ui-color-line-control-hover: #71717a;
+  /* Frontière de contrôle : WCAG 2.2 AA 1.4.11 impose 3:1 contre le fond. */
+  --d-ui-color-border: #64748b;
+  /* Alias historique : un séparateur est la même source que `line-subtle`. */
+  --d-ui-color-border-subtle: var(--d-ui-color-line-subtle);
+  --d-ui-color-focus: #0f5c4c;
+  --d-ui-color-link: #0f5c4c;
+  --d-ui-color-link-visited: #6b21a8;
+  --d-ui-color-danger: #b91c1c;
+  --d-ui-color-on-danger: #ffffff;
+  --d-ui-color-warning: #b54708;
+  --d-ui-color-on-warning: #ffffff;
+  --d-ui-color-success: #15803d;
+  --d-ui-color-on-success: #ffffff;
+  --d-ui-color-info: #175cd3;
+  --d-ui-color-on-info: #ffffff;
+  --d-ui-font-sans:
+    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial,
+    sans-serif;
+  /* Pile monospace (code, nombres tabulaires). Définie une seule fois ici. */
+  --d-ui-font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* Fond des surfaces flottantes (menu, toast, modal). */
+  --d-ui-color-surface-raised: #ffffff;
+  /* Voile derrière une modal ou un tiroir. */
+  --d-ui-overlay: rgb(24 24 27 / 0.4);
+  /*
+   * Élévation douce. En sombre, le relief vient d'une surface plus claire :
+   * les ombres de carte (xs, sm) y passent à `none` (voir le bloc `dark`).
+   */
+  --d-ui-shadow-xs: 0 1px 2px rgb(24 24 27 / 0.05);
+  --d-ui-shadow-sm: 0 1px 2px rgb(24 24 27 / 0.04), 0 2px 8px rgb(24 24 27 / 0.04);
+  --d-ui-shadow-md: 0 1px 3px rgb(24 24 27 / 0.06), 0 8px 24px rgb(24 24 27 / 0.08);
+  --d-ui-shadow-lg: 0 2px 6px rgb(24 24 27 / 0.06), 0 16px 48px rgb(24 24 27 / 0.14);
+  --d-ui-z-overlay: 1100;
+  --d-ui-space-1: 0.25rem;
+  --d-ui-space-2: 0.5rem;
+  --d-ui-space-3: 0.75rem;
+  --d-ui-space-4: 1rem;
+}
+
+[data-d-ui-theme='dark'] {
+  --d-ui-color-bg: #18181b;
+  --d-ui-color-canvas: #111113;
+  --d-ui-color-fg: #e4e4e7;
+  --d-ui-color-fg-muted: #a1a1aa;
+  --d-ui-color-fg-disabled: #52525b;
+  --d-ui-color-brand: #5eead4;
+  --d-ui-color-brand-hover: #2dd4bf;
+  --d-ui-color-on-brand: #042f2e;
+  --d-ui-color-surface-muted: #27272a;
+  --d-ui-color-surface-hover: #3f3f46;
+  --d-ui-color-surface-header: #1d1d20;
+  --d-ui-color-field: rgba(228, 228, 231, 0.03);
+  --d-ui-color-field-hover: rgba(228, 228, 231, 0.12);
+  --d-ui-color-line: #2a2a2e;
+  --d-ui-color-line-subtle: #232326;
+  --d-ui-color-line-control: #71717a;
+  --d-ui-color-line-control-hover: #8a8a93;
+  --d-ui-color-border: #94a3b8;
+  --d-ui-color-border-subtle: var(--d-ui-color-line-subtle);
+  --d-ui-color-focus: #5eead4;
+  --d-ui-color-link: #5eead4;
+  --d-ui-color-link-visited: #d8b4fe;
+  --d-ui-color-danger: #f87171;
+  --d-ui-color-on-danger: #1d0403;
+  --d-ui-color-warning: #fdb022;
+  --d-ui-color-on-warning: #1d0f02;
+  --d-ui-color-success: #4ade80;
+  --d-ui-color-on-success: #052e1c;
+  --d-ui-color-info: #84caff;
+  --d-ui-color-on-info: #06243e;
+  --d-ui-color-surface-raised: #1f1f23;
+  --d-ui-overlay: rgb(0 0 0 / 0.6);
+  /* Pas d'ombre de carte en sombre : le relief vient de `surface-raised`. */
+  --d-ui-shadow-xs: none;
+  --d-ui-shadow-sm: none;
+  --d-ui-shadow-md: 0 8px 24px rgb(0 0 0 / 0.45);
+  --d-ui-shadow-lg: 0 16px 48px rgb(0 0 0 / 0.55);
+}
+
+/*
+ * Jetons DÉRIVÉS du thème en vigueur sur l'élément lui-même : arrondi du tenant
+ * (et ses dérivés), aplat `brand-subtle` et halo de focus. Déclarés sur TOUT
+ * élément thémé — `:root`, un wrapper `ThemeProvider` clair ou sombre, un
+ * portail — et pas seulement dans le bloc clair : une propriété custom est
+ * substituée là où elle est déclarée, donc si elle ne l'était qu'en clair, un
+ * sous-arbre `data-d-ui-theme='dark'` ou un portail garderait la valeur claire
+ * (texte `link` sur `brand-subtle` ≈ 1,3:1). Ici elles se recalculent avec le
+ * `brand`/`focus`/`radius-control` effectifs de l'élément, surcharges du tenant
+ * comprises. L'arrondi de contrôle 8 px n'est qu'un défaut : une surcharge
+ * inline (`ThemeProvider tokens.radiusControl`) le bat et propage le calcul.
+ */
+:root,
+[data-d-ui-theme] {
+  --d-ui-radius-control: 8px;
+  --d-ui-radius-xs: calc(var(--d-ui-radius-control) * 0.5);
+  --d-ui-radius-inner: calc(var(--d-ui-radius-control) * 0.75);
+  --d-ui-radius-card: calc(var(--d-ui-radius-control) * 1.5);
+  --d-ui-radius-panel: calc(var(--d-ui-radius-control) * 2);
+  /* Alias historique : pointe désormais sur l'arrondi de contrôle (6 → 8 px). */
+  --d-ui-radius-md: var(--d-ui-radius-control);
+  /* Aplat teinté dérivé de la couleur principale du tenant (10 % sur le fond). */
+  --d-ui-color-brand-subtle: color-mix(
+    in srgb,
+    var(--d-ui-color-brand) 10%,
+    var(--d-ui-color-bg)
+  );
+  /* Halo de focus adouci : un seul anneau de 3 px à 22 %, dérivé de `focus`. */
+  --d-ui-shadow-focus: 0 0 0 3px
+    color-mix(in srgb, var(--d-ui-color-focus) 22%, transparent);
+}
