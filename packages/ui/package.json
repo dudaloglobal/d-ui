@@ -23,7 +23,7 @@
   },
   "scripts": {
     "dev": "vite build --watch",
-    "build": "vite build && cp src/styles/tokens.css dist/tokens.css",
+    "build": "vite build",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run",
     "test:watch": "vitest",
