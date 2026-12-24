@@ -33,6 +33,7 @@ export const tokenNames = {
   colorInfo: '--d-ui-color-info',
   colorOnInfo: '--d-ui-color-on-info',
   fontSans: '--d-ui-font-sans',
+  fontMono: '--d-ui-font-mono',
   radiusControl: '--d-ui-radius-control',
   radiusXs: '--d-ui-radius-xs',
   radiusInner: '--d-ui-radius-inner',
