@@ -42,6 +42,8 @@
   --d-ui-font-sans:
     ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial,
     sans-serif;
+  /* Pile monospace (code, nombres tabulaires). Définie une seule fois ici. */
+  --d-ui-font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
   /* Fond des surfaces flottantes (menu, toast, modal). */
   --d-ui-color-surface-raised: #ffffff;
   /* Voile derrière une modal ou un tiroir. */

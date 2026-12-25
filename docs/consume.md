@@ -4,7 +4,7 @@ Contrat public :
 
 1. API React (`Button`, `ThemeProvider`, `SkipLink`, …)
 2. variables CSS `--d-ui-*`
-3. `import '@dudaloglobal/d-ui/styles.css'`
+3. une feuille CSS, au choix (jamais les deux) : `@dudaloglobal/d-ui/styles.css` (jetons + composants) ou `@dudaloglobal/d-ui/tokens.css` (jetons seuls) — voir la section « Jetons seuls » plus bas.
 
 Les classes Tailwind internes ne font pas partie du contrat.
 
@@ -25,6 +25,29 @@ export function App() {
 ```
 
 `mode="light" | "dark" | "system"`. White-label : `tokens={{ brand, brandHover, onBrand, focus }}`.
+
+## Jetons seuls (`tokens.css`)
+
+`@dudaloglobal/d-ui/styles.css` apporte tout : les jetons, les styles de
+composants, la classe `.d-ui-root` et la police appliquée au conteneur. Une app
+qui a déjà son propre style (Tailwind, CSS global) et ne veut que les variables
+de design importe à la place **les jetons seuls** :
+
+```ts
+// à la place de styles.css, jamais les deux
+import '@dudaloglobal/d-ui/tokens.css';
+```
+
+`tokens.css` ne contient que les variables `--d-ui-*` : couleurs, police
+(`--d-ui-font-sans`, `--d-ui-font-mono`), rayons, ombres, espacements. Il
+n'apporte **aucun** style de composant, **aucune** classe `.d-ui-root` et
+**n'applique aucune** `font-family` : l'app décide où et comment s'en servir
+(par exemple `font-family: var(--d-ui-font-sans)`). Comme avec `styles.css`, les
+valeurs du thème sombre ne s'appliquent que sous un élément portant
+`data-d-ui-theme="dark"`.
+
+C'est la voie retenue par dudalo-web et lms-web, qui n'importent pas la feuille
+complète.
 
 ## Installer depuis GitHub Packages
 

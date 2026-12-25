@@ -4,6 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 import dts from 'vite-plugin-dts';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readFileSync } from 'node:fs';
 
 const rootDir = dirname(fileURLToPath(import.meta.url));
 const isStorybook = Boolean(process.env.STORYBOOK);
@@ -12,6 +13,20 @@ export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
+    // Émet les jetons seuls (export `./tokens.css`) en build ET en watch :
+    // `vite build` vide `dist/`, un `cp` dans le script `build` ne couvrait
+    // donc pas `vite build --watch` (script `dev`).
+    {
+      name: 'd-ui-tokens-css',
+      apply: 'build',
+      generateBundle() {
+        this.emitFile({
+          type: 'asset',
+          fileName: 'tokens.css',
+          source: readFileSync(resolve(rootDir, 'src/styles/tokens.css'), 'utf8'),
+        });
+      },
+    },
     ...(isStorybook
       ? []
       : [

@@ -18,7 +18,8 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
-    "./styles.css": "./dist/d-ui.css"
+    "./styles.css": "./dist/d-ui.css",
+    "./tokens.css": "./dist/tokens.css"
   },
   "scripts": {
     "dev": "vite build --watch",
