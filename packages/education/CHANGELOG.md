@@ -1,5 +1,14 @@
 # @dudaloglobal/d-ui-education
 
+## 0.1.1
+
+### Patch Changes
+
+- Updated dependencies [200d85e]
+- Updated dependencies [651fc09]
+- Updated dependencies [b7110c6]
+  - @dudaloglobal/d-ui@0.3.0
+
 ## 0.1.0
 
 ### Minor Changes

@@ -1,5 +1,36 @@
 # @dudaloglobal/d-ui
 
+## 0.3.0
+
+### Minor Changes
+
+- 200d85e: Refonte v2 des bordures et des textes (DS2).
+
+  - Nouveaux jetons : `line` (contour de surface), `line-subtle` (séparateurs), `line-control` / `line-control-hover` (frontière de contrôle au repos et au survol, ≥ 3:1), `canvas` (fond de page) et `surface-header` (en-tête de tableau en aplat), en clair et en sombre.
+  - Textes allégés : `fg` et `fg-muted` en gris neutres (AA tenu), titres de `Heading` en graisse moyenne (500) par défaut.
+  - `border` (clair `#64748b`, sombre `#94a3b8`) est désormais réservé aux cases à cocher, boutons radio et interrupteurs. Les autres contours passent sur `line` / `line-control` ; `border-subtle` devient un alias de `line-subtle`. Aucun nom de jeton supprimé ni renommé.
+  - En-tête de tableau en aplat `surface-header`, sans ligne foncée dessous. `surface-hover`, `fg-disabled` et `field` alignés sur les gris neutres.
+  - Le garde-fou `tokens.contrast.test.ts` couvre `line-control`, et `fg` / `fg-muted` sur `canvas` et `surface-header`.
+
+  Changement visuel uniquement : les noms de jetons publics et l'API des composants ne changent pas. Les applications adoptent le nouveau rendu en montant de version, écran par écran.
+
+- 651fc09: Design soft (DS2, extension) : surfaces blanches détachées par une ombre douce, arrondis dérivés d'un seul réglage, états portés par des aplats teintés.
+
+  - Nouveaux jetons : un arrondi unique `--d-ui-radius-control` (celui du tenant) d'où dérivent `radius-xs` / `radius-inner` / `radius-card` / `radius-panel` (`radius-md` devient un alias, 6 → 8 px) ; ombres `shadow-xs` / `shadow-sm` / `shadow-md` / `shadow-lg` (aucune ombre de carte en sombre) ; `surface-raised`, `brand-subtle` (principale à 10 %) et `overlay`. Halo de focus adouci. Aucun nom de jeton supprimé ni renommé.
+  - Les jetons dérivés du thème (`brand-subtle`, `shadow-focus`, rayons) sont déclarés sur tout élément thémé : ils se recalculent correctement en sombre et sous une surcharge de tenant, y compris dans les portails, qui reçoivent désormais la marque et l'arrondi du tenant.
+  - `ThemeProvider` accepte `radiusControl` pour surcharger l'arrondi du tenant ; les rôles d'arrondi `xs`, `inner`, `control`, `card` et `panel` sont ajoutés à `CornerRadius`.
+  - Composants : bouton (variante `soft`, secondaire blanc sur `line`, ombre légère) ; champs blancs à contour `line-control` conservé à 3:1 ; cartes à ombre douce sans trait de séparation ; titres en graisse 500 ; badges et alertes en aplats teintés 8–9 % sans contour ; menus, popovers, listes, toasts, modals et tiroirs sur `surface-raised` ; avatars et états vides sur `brand-subtle` ; infobulle en arrondi intérieur ; squelette en pilule.
+  - Accessibilité : `tokens.contrast.test.ts` étendu (aplats à 8 %, `link` sur `brand-subtle`, `fg` / `fg-muted` sur `surface-raised`, focus) sur trois thèmes de tenant.
+
+  Changement visuel uniquement : les noms de jetons publics et l'API des composants restent compatibles. Les applications adoptent le nouveau rendu en montant de version, écran par écran.
+
+- b7110c6: Jeton de police monospace et export des jetons seuls (FE52).
+
+  - Nouveau jeton `--d-ui-font-mono` (`ui-monospace, SFMono-Regular, Menlo, monospace`), la pile déjà utilisée par dudalo-admin, définie une seule fois comme `--d-ui-font-sans`.
+  - Nouvel export `./tokens.css` : les jetons seuls, sans la feuille de composants. Les apps qui veulent seulement la police et les couleurs (dudalo-web, lms-web) importent `@dudaloglobal/d-ui/tokens.css`.
+
+  Aucun jeton existant renommé ou supprimé, aucun changement de rendu de d-ui.
+
 ## 0.2.0
 
 ### Minor Changes
