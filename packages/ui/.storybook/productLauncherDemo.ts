@@ -55,6 +55,8 @@ export const unknownProducts: ProductLauncherProduct[] = [
     included: true,
     href: '#quantum',
   },
+  // Un état que le composant ne connaît pas : « Indisponible », jamais « Fermé ».
+  { key: 'nova', name: 'Atelier Nova', status: 'migrating', included: true },
 ];
 
 export const withoutAddressProducts: ProductLauncherProduct[] = demoProducts.map(

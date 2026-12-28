@@ -34,7 +34,7 @@ export type ProductLauncherProduct = {
 export type ProductLauncherSection = 'open' | 'add' | 'unavailable' | 'hidden';
 
 export type ProductLauncherReason =
-  'pending' | 'failed' | 'suspended' | 'closed' | 'establishmentClosed';
+  'pending' | 'failed' | 'suspended' | 'closed' | 'unavailable' | 'establishmentClosed';
 
 export type ProductLauncherEntry = {
   product: ProductLauncherProduct;
@@ -71,7 +71,10 @@ export function classifyProduct(
   if (status === 'failed') return { product, section: 'unavailable', reason: 'failed' };
   if (status === 'suspended')
     return { product, section: 'unavailable', reason: 'suspended' };
-  return { product, section: 'unavailable', reason: 'closed' };
+  if (status === 'closed') return { product, section: 'unavailable', reason: 'closed' };
+  // Un état que le composant ne connaît pas : jamais ouvert, et jamais présenté
+  // comme « fermé » alors qu'on ne sait pas ce qu'il est.
+  return { product, section: 'unavailable', reason: 'unavailable' };
 }
 
 /** Minuscules, sans accents : « Etudiants » trouve « Étudiants ». */
@@ -85,8 +88,13 @@ export function matchesSearch(product: ProductLauncherProduct, query: string): b
   return normalizeSearch(`${product.name} ${product.summary ?? ''}`).includes(needle);
 }
 
+/**
+ * Teintes d'identité : jamais `warning` ni `danger`, couleurs d'état. Un
+ * produit actif teinté en ambre ou en rouge se lirait « en erreur ». Avec peu
+ * de teintes, c'est la lettre du monogramme qui distingue les produits.
+ */
 const MONOGRAM_COLORS: readonly UiColor[] = UI_COLORS.filter(
-  (color) => color !== 'neutral',
+  (color) => color !== 'neutral' && color !== 'warning' && color !== 'danger',
 );
 
 /**
@@ -99,7 +107,12 @@ export function colorForKey(key: string): UiColor {
   return MONOGRAM_COLORS[hash % MONOGRAM_COLORS.length]!;
 }
 
+/**
+ * Initiale du dernier mot du nom : les noms du catalogue commencent tous par
+ * la marque (« Dudalo … »), c'est le dernier mot qui distingue le produit.
+ */
 export function monogram(name: string): string {
-  const [first] = [...name.trim()];
+  const words = name.trim().split(/\s+/);
+  const [first] = [...(words.at(-1) ?? '')];
   return first ? first.toLocaleUpperCase() : '?';
 }

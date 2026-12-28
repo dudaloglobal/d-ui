@@ -1837,6 +1837,7 @@ const productLauncherFr = {
     failed: 'À vérifier, contactez l’équipe Dudalo',
     suspended: 'Suspendu',
     closed: 'Fermé',
+    unavailable: 'Indisponible, contactez l’équipe Dudalo',
     establishmentClosed: 'Établissement fermé',
   },
   reasonMember: {
@@ -1844,6 +1845,7 @@ const productLauncherFr = {
     failed: 'Indisponible, voyez votre administrateur',
     suspended: 'Indisponible, voyez votre administrateur',
     closed: 'Indisponible, voyez votre administrateur',
+    unavailable: 'Indisponible, voyez votre administrateur',
     establishmentClosed: 'Indisponible, voyez votre administrateur',
   },
   footer: 'Offre Starter · active',

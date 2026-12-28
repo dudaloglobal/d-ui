@@ -213,21 +213,29 @@ function LoadingGrid() {
   );
 }
 
+type LauncherPanelProps = Pick<
+  ProductLauncherProps,
+  | 'products'
+  | 'loading'
+  | 'error'
+  | 'establishmentClosed'
+  | 'paymentPending'
+  | 'footer'
+  | 'onSelectProduct'
+  | 'onRetry'
+> & {
+  audience: ProductLauncherAudience;
+  labels: ProductLauncherLabels;
+};
+
 /**
- * Lanceur de produits : un bouton à neuf points qui ouvre la liste des
- * produits Dudalo de l'établissement.
- *
- * **Le composant ne connaît aucun produit.** Noms, résumés et états viennent de
- * l'API ; un produit déclaré demain au catalogue apparaît sans nouveau code,
- * avec un monogramme coloré déduit de sa clé. Il ne montre que ce qu'on lui
- * donne : le filtre des produits à venir se fait côté API, jamais ici.
- *
- * La couleur de la bordure suit la marque du tenant (`--d-ui-color-brand`),
- * que le portail du `Popover` reprend de l'hôte.
+ * Contenu du panneau. `Popover` le démonte à chaque fermeture : la recherche et
+ * « Plus de produits » vivent ici, pour repartir à zéro à chaque ouverture, en
+ * mode libre comme en mode contrôlé.
  */
-export function ProductLauncher({
+function LauncherPanel({
   products,
-  audience = 'member',
+  audience,
   loading = false,
   error = false,
   establishmentClosed = false,
@@ -235,13 +243,8 @@ export function ProductLauncher({
   footer,
   onSelectProduct,
   onRetry,
-  labels: labelsInput,
-  placement = 'bottom-end',
-  open,
-  defaultOpen,
-  onOpenChange,
-}: ProductLauncherProps) {
-  const labels = useMemo(() => mergeLabels(labelsInput), [labelsInput]);
+  labels,
+}: LauncherPanelProps) {
   const addHeadingId = useId();
   const [query, setQuery] = useState('');
   const [expanded, setExpanded] = useState(false);
@@ -348,37 +351,75 @@ export function ProductLauncher({
     </>
   );
 
-  const body = (
-    <div className="flex flex-col gap-3">
-      {loading || error ? null : (
-        <TextInput
-          type="search"
-          icon={<SearchIcon />}
-          aria-label={labels.search}
-          placeholder={labels.search}
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-        />
-      )}
-      {/*
-       * Une seule région live, toujours montée : un `role="status"` inséré en
-       * même temps que son texte n'est pas annoncé de façon fiable. Elle porte
-       * « chargement » (masqué : les squelettes sont à l'écran) ou « aucun
-       * résultat » (visible : rien d'autre ne l'affiche).
-       */}
-      <div
-        role="status"
-        className={
-          noResult
-            ? 'text-fg-muted px-1 py-4 text-center text-sm'
-            : 'd-ui-visually-hidden'
-        }
-      >
-        {statusMessage}
+  return (
+    <div data-d-ui-product-launcher="">
+      <div className="flex flex-col gap-3">
+        {loading || error ? null : (
+          <TextInput
+            type="search"
+            icon={<SearchIcon />}
+            aria-label={labels.search}
+            placeholder={labels.search}
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+          />
+        )}
+        {/*
+         * Une seule région live, toujours montée : un `role="status"` inséré en
+         * même temps que son texte n'est pas annoncé de façon fiable. Elle porte
+         * « chargement » (masqué : les squelettes sont à l'écran) ou « aucun
+         * résultat » (visible : rien d'autre ne l'affiche).
+         */}
+        <div
+          role="status"
+          className={
+            noResult
+              ? 'text-fg-muted px-1 py-4 text-center text-sm'
+              : 'd-ui-visually-hidden'
+          }
+        >
+          {statusMessage}
+        </div>
+        {content}
       </div>
-      {content}
+      {footer && !loading ? (
+        <div className="border-line mt-3 flex items-center justify-between gap-3 border-t pt-3 text-xs">
+          {footer}
+        </div>
+      ) : null}
     </div>
   );
+}
+
+/**
+ * Lanceur de produits : un bouton à neuf points qui ouvre la liste des
+ * produits Dudalo de l'établissement.
+ *
+ * **Le composant ne connaît aucun produit.** Noms, résumés et états viennent de
+ * l'API ; un produit déclaré demain au catalogue apparaît sans nouveau code,
+ * avec un monogramme coloré déduit de sa clé. Il ne montre que ce qu'on lui
+ * donne : le filtre des produits à venir se fait côté API, jamais ici.
+ *
+ * La couleur de la bordure suit la marque du tenant (`--d-ui-color-brand`),
+ * que le portail du `Popover` reprend de l'hôte.
+ */
+export function ProductLauncher({
+  products,
+  audience = 'member',
+  loading = false,
+  error = false,
+  establishmentClosed = false,
+  paymentPending = false,
+  footer,
+  onSelectProduct,
+  onRetry,
+  labels: labelsInput,
+  placement = 'bottom-end',
+  open,
+  defaultOpen,
+  onOpenChange,
+}: ProductLauncherProps) {
+  const labels = useMemo(() => mergeLabels(labelsInput), [labelsInput]);
 
   return (
     <Popover
@@ -391,14 +432,18 @@ export function ProductLauncher({
       aria-label={labels.trigger}
       className="border-brand w-[min(26rem,calc(100vw-1rem))] max-w-none border-2 p-3"
       content={
-        <div data-d-ui-product-launcher="">
-          {body}
-          {footer && !loading ? (
-            <div className="border-line mt-3 flex items-center justify-between gap-3 border-t pt-3 text-xs">
-              {footer}
-            </div>
-          ) : null}
-        </div>
+        <LauncherPanel
+          products={products}
+          audience={audience}
+          loading={loading}
+          error={error}
+          establishmentClosed={establishmentClosed}
+          paymentPending={paymentPending}
+          footer={footer}
+          onSelectProduct={onSelectProduct}
+          onRetry={onRetry}
+          labels={labels}
+        />
       }
     >
       <IconButton

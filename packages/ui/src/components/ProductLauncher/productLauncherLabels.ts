@@ -48,6 +48,7 @@ export const defaultLabels: ProductLauncherLabels = {
     failed: 'To check, contact the Dudalo team',
     suspended: 'Suspended',
     closed: 'Closed',
+    unavailable: 'Unavailable, contact the Dudalo team',
     establishmentClosed: 'Institution closed',
   },
   reasonMember: {
@@ -55,6 +56,7 @@ export const defaultLabels: ProductLauncherLabels = {
     failed: 'Unavailable, ask your administrator',
     suspended: 'Unavailable, ask your administrator',
     closed: 'Unavailable, ask your administrator',
+    unavailable: 'Unavailable, ask your administrator',
     establishmentClosed: 'Unavailable, ask your administrator',
   },
 };

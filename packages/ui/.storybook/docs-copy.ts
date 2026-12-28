@@ -1402,13 +1402,13 @@ export const docsCopy = {
     },
     states: { fr: 'Mise en place et pannes', en: 'Set-up and failures' },
     statesBody: {
-      fr: 'Un produit en cours de mise en place, en échec, suspendu ou fermé est grisé avec sa raison, sans détail technique ni bouton mort. Un produit « déclaré, rien n’est mis en place » (`not_managed`) n’est jamais affiché.',
-      en: 'A product being set up, failed, suspended or closed is greyed with its reason, with no technical detail and no dead button. A product “declared, nothing set up” (`not_managed`) is never shown.',
+      fr: 'Un produit en cours de mise en place, en échec, suspendu ou fermé est grisé avec sa raison, sans détail technique ni bouton mort. Un état que le composant ne connaît pas s’affiche « Indisponible », jamais « Fermé ». Un produit « déclaré, rien n’est mis en place » (`not_managed`) n’est jamais affiché.',
+      en: 'A product being set up, failed, suspended or closed is greyed with its reason, with no technical detail and no dead button. A status the component does not know reads “Unavailable”, never “Closed”. A product “declared, nothing set up” (`not_managed`) is never shown.',
     },
     unknown: { fr: 'Produit inconnu du code', en: 'Product unknown to the code' },
     unknownBody: {
-      fr: 'Aucun produit n’est écrit dans le composant : un produit déclaré ensuite au catalogue s’affiche avec son nom, son résumé et un monogramme coloré par défaut.',
-      en: 'No product is written in the component: a product declared later in the catalog shows with its name, summary and a coloured monogram by default.',
+      fr: 'Aucun produit n’est écrit dans le composant : un produit déclaré ensuite au catalogue s’affiche avec son nom, son résumé et un monogramme coloré par défaut : l’initiale du dernier mot du nom (« … LMS » → L), car les noms du catalogue partagent la marque, et une teinte déduite de la clé, jamais ambre ni rouge, couleurs d’état.',
+      en: 'No product is written in the component: a product declared later in the catalog shows with its name, summary and a coloured monogram by default: the initial of the last word of the name (“… LMS” → L), since catalog names share the brand, and a tint derived from the key, never amber or red, which are status colours.',
     },
     footer: { fr: 'Pied du panneau', en: 'Panel footer' },
     footerBody: {

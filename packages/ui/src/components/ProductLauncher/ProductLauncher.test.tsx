@@ -69,7 +69,7 @@ describe('ProductLauncher', () => {
     });
     const link = screen.getByRole('link', { name: /Étoile Quantique/ });
     expect(link).toHaveAttribute('href', '/x');
-    expect(link.querySelector('[data-d-ui-product-icon]')).toHaveTextContent('É');
+    expect(link.querySelector('[data-d-ui-product-icon]')).toHaveTextContent('Q');
     await user.type(
       screen.getByRole('searchbox', { name: 'Search a Dudalo product' }),
       'inconnu',
@@ -311,6 +311,55 @@ describe('ProductLauncher', () => {
     ).toBeVisible();
   });
 
+  it('an unknown status reads "Unavailable", never "Closed"', () => {
+    open({ products: [{ ...lms, status: 'whatever' }], audience: 'admin' });
+    expect(screen.getByText('Unavailable, contact the Dudalo team')).toBeVisible();
+    expect(screen.queryByText('Closed')).not.toBeInTheDocument();
+  });
+
+  it('starts from scratch each time the panel opens: empty search, all products', async () => {
+    const many = Array.from({ length: 6 }, (_, index) => ({
+      ...lms,
+      key: `p${index}`,
+      name: `Produit ${index}`,
+      href: `/p${index}`,
+    }));
+    render(<ProductLauncher products={many} />);
+    const trigger = screen.getByRole('button', { name: 'Dudalo products' });
+
+    await userEvent.click(trigger);
+    await userEvent.type(screen.getByRole('searchbox'), 'zzz');
+    expect(screen.getByText('No product found.')).toBeVisible();
+    await userEvent.keyboard('{Escape}');
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+
+    await userEvent.click(trigger);
+    expect(screen.getByRole('searchbox')).toHaveValue('');
+    expect(screen.queryByText('No product found.')).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Produit 0/ })).toBeVisible();
+  });
+
+  it('folds "More products" back when the panel closes', async () => {
+    const many = Array.from({ length: 6 }, (_, index) => ({
+      ...lms,
+      key: `p${index}`,
+      name: `Produit ${index}`,
+      href: `/p${index}`,
+    }));
+    render(<ProductLauncher products={many} />);
+    const trigger = screen.getByRole('button', { name: 'Dudalo products' });
+
+    await userEvent.click(trigger);
+    await userEvent.click(screen.getByRole('button', { name: 'More products' }));
+    expect(screen.getByRole('link', { name: /Produit 5/ })).toBeVisible();
+    await userEvent.keyboard('{Escape}');
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+
+    await userEvent.click(trigger);
+    expect(screen.queryByRole('link', { name: /Produit 5/ })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'More products' })).toBeVisible();
+  });
+
   it('ignores an undefined label instead of erasing its fallback', () => {
     open({ labels: { trigger: undefined, reasonAdmin: { closed: undefined } } });
     expect(screen.getByRole('dialog', { name: 'Dudalo products' })).toBeVisible();
@@ -367,6 +416,9 @@ describe('productLauncherProducts', () => {
   it('treats an unknown status as unavailable, never as open', () => {
     expect(classifyProduct({ ...lms, status: 'whatever' }, false)).toMatchObject({
       section: 'unavailable',
+      reason: 'unavailable',
+    });
+    expect(classifyProduct({ ...lms, status: 'closed' }, false)).toMatchObject({
       reason: 'closed',
     });
   });
@@ -395,5 +447,17 @@ describe('productLauncherProducts', () => {
     expect(colorForKey('compass')).not.toBe('neutral');
     expect(monogram('  éclair')).toBe('É');
     expect(monogram('   ')).toBe('?');
+  });
+
+  it('takes the monogram from the last word, so a shared brand prefix does not repeat', () => {
+    expect(monogram('Dudalo LMS')).toBe('L');
+    expect(monogram('Brand Alpha')).not.toBe(monogram('Brand Beta'));
+  });
+
+  it('never tints an identity with a status colour', () => {
+    const keys = Array.from({ length: 200 }, (_, index) => `produit-${index}`);
+    for (const key of keys) {
+      expect(['warning', 'danger', 'neutral']).not.toContain(colorForKey(key));
+    }
   });
 });
