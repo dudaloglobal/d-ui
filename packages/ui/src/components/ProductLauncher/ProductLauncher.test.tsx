@@ -22,7 +22,7 @@ const lms: ProductLauncherProduct = {
 const compass: ProductLauncherProduct = {
   key: 'compass',
   name: 'Boussole',
-  summary: 'Des assistants pour votre équipe',
+  summary: 'Un outil de plus pour votre équipe.',
   status: 'not_declared',
   included: false,
 };
@@ -161,6 +161,18 @@ describe('ProductLauncher', () => {
       expect(screen.queryByRole('link', { name: /Dudalo LMS/ })).not.toBeInTheDocument();
       const section = screen.getByRole('region', { name: 'Add to your institution' });
       expect(within(section).getByText('Dudalo LMS')).toBeVisible();
+    });
+
+    it('not declared but included, member: greyed under "Not included", no link', () => {
+      open({
+        products: [{ ...lms, status: 'not_declared', included: true }],
+        audience: 'member',
+      });
+      const section = screen.getByRole('region', {
+        name: 'Not included in your institution',
+      });
+      expect(within(section).getByText('Dudalo LMS')).toBeVisible();
+      expect(screen.queryByRole('link', { name: /Dudalo LMS/ })).not.toBeInTheDocument();
     });
 
     it('not managed: never shown, not even as greyed', () => {
@@ -361,6 +373,14 @@ describe('productLauncherProducts', () => {
 
   it('puts an active product outside the rights under "add"', () => {
     expect(classifyProduct({ ...lms, included: false }, false).section).toBe('add');
+  });
+
+  it('never opens a not declared product, included or not', () => {
+    for (const included of [true, false]) {
+      expect(
+        classifyProduct({ ...lms, status: 'not_declared', included }, false).section,
+      ).toBe('add');
+    }
   });
 
   it('matches without accents or case, on the name and the summary', () => {
