@@ -433,3 +433,16 @@ export type {
 } from './components/Sortable/sortableMessages';
 export { brandTokensToStyle, tokenNames } from './tokens/names';
 export type { BrandTokens, TokenName } from './tokens/names';
+
+export { ProductLauncher } from './components/ProductLauncher/ProductLauncher';
+export type {
+  ProductLauncherAudience,
+  ProductLauncherLabels,
+  ProductLauncherLabelsInput,
+  ProductLauncherProps,
+} from './components/ProductLauncher/ProductLauncher';
+export type {
+  ProductLauncherProduct,
+  ProductLauncherReason,
+  ProductLauncherStatus,
+} from './components/ProductLauncher/productLauncherProducts';

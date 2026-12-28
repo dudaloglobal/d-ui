@@ -1360,6 +1360,82 @@ export const docsCopy = {
       en: '`children` must be a single React element (the trigger). `content` is the tooltip text.',
     },
   },
+  productLauncher: {
+    intro: {
+      fr: '`ProductLauncher` est le bouton à neuf points qui ouvre la liste des produits Dudalo de l’établissement. **Il ne connaît aucun produit** : noms, résumés et états viennent de l’API ; un produit déclaré demain au catalogue apparaît sans nouveau code, avec un monogramme coloré déduit de sa clé.',
+      en: '`ProductLauncher` is the nine-dot button that opens the list of the institution’s Dudalo products. **It knows no product**: names, summaries and states come from the API; a product declared tomorrow in the catalog shows up with no new code, with a coloured monogram derived from its key.',
+    },
+    roles: { fr: 'Administrateur et membre', en: 'Administrator and member' },
+    rolesBody: {
+      fr: 'L’administrateur voit ce qu’il peut ajouter et l’état du paiement. Le membre voit les produits grisés et un renvoi vers son administrateur : jamais le paiement, jamais de bouton. Le canvas « Membre » passe `paymentPending` pour le montrer : un membre ne le lit jamais, rien n’apparaît.',
+      en: 'The administrator sees what can be added and the payment state. The member sees greyed products and a pointer to their administrator: never the payment, never a button. The “Member” canvas passes `paymentPending` to show it: a member never reads it, nothing appears.',
+    },
+    add: { fr: 'Ajouter un produit', en: 'Add a product' },
+    addBody: {
+      fr: 'Un produit que l’établissement n’a pas encore souscrit est rangé sous « Ajouter à votre établissement » pour l’administrateur, et sous « Non inclus dans votre établissement » pour un membre, avec un renvoi vers son administrateur. Le composant n’a aucun bouton de paiement.',
+      en: 'A product the institution has not subscribed to yet is listed under “Add to your institution” for the administrator, and under “Not included in your institution” for a member, with a pointer to their administrator. The component has no pay button.',
+    },
+    search: { fr: 'Recherche', en: 'Search' },
+    searchBody: {
+      fr: 'La recherche couvre le nom et le résumé de tous les produits, y compris ceux que « Plus de produits » replie. Sans résultat, un message le dit.',
+      en: 'The search covers the name and summary of every product, including those that “More products” folds. With no result, a message says so.',
+    },
+    opening: { fr: 'Ouverture du panneau', en: 'Opening the panel' },
+    openingBody: {
+      fr: 'Le panneau est fermé au repos ; `defaultOpen` l’ouvre dès l’arrivée. Pour le piloter depuis l’hôte, passez `open` et `onOpenChange`. `placement` choisit le côté préféré, et le panneau se retourne seul s’il manque de place. Dans le canvas « Contrôlé », le bouton de l’hôte ouvre le panneau ; Échap et un clic à l’extérieur le ferment, et `onOpenChange` reçoit alors `false`.',
+      en: 'The panel is closed at rest; `defaultOpen` opens it on arrival. To drive it from the host, pass `open` and `onOpenChange`. `placement` picks the preferred side, and the panel flips on its own when there is no room. In the “Controlled” canvas, the host button opens the panel; Escape and a click outside close it, and `onOpenChange` then receives `false`.',
+    },
+    openProduct: { fr: 'Ouvrir un produit', en: 'Opening a product' },
+    openProductBody: {
+      fr: 'Un produit qui a une adresse (`href`) est un lien. Sans adresse, l’hôte passe `onSelectProduct` et le produit devient un bouton ; sans l’un ni l’autre, il reste du texte. Si le produit a les deux, le lien l’emporte.',
+      en: 'A product with an address (`href`) is a link. Without one, the host passes `onSelectProduct` and the product becomes a button; with neither, it stays text. If a product has both, the link wins.',
+    },
+    texts: { fr: 'Textes', en: 'Labels' },
+    textsBody: {
+      fr: '`labels` accepte un objet partiel : tout texte non fourni retombe sur l’anglais, jamais sur un texte vide.',
+      en: '`labels` accepts a partial object: any text not provided falls back to English, never to an empty text.',
+    },
+    more: { fr: 'Plus de produits', en: 'More products' },
+    moreBody: {
+      fr: 'Quatre produits, puis une cinquième case « Plus de produits » qui déplie les autres, et devient « Moins de produits ». Un nom très long passe à la ligne dans sa colonne.',
+      en: 'Four products, then a fifth tile “More products” that reveals the others, and becomes “Fewer products”. A very long name wraps inside its column.',
+    },
+    states: { fr: 'Mise en place et pannes', en: 'Set-up and failures' },
+    statesBody: {
+      fr: 'Un produit en cours de mise en place, en échec, suspendu ou fermé est grisé avec sa raison, sans détail technique ni bouton mort. Un produit « déclaré, rien n’est mis en place » (`not_managed`) n’est jamais affiché.',
+      en: 'A product being set up, failed, suspended or closed is greyed with its reason, with no technical detail and no dead button. A product “declared, nothing set up” (`not_managed`) is never shown.',
+    },
+    unknown: { fr: 'Produit inconnu du code', en: 'Product unknown to the code' },
+    unknownBody: {
+      fr: 'Aucun produit n’est écrit dans le composant : un produit déclaré ensuite au catalogue s’affiche avec son nom, son résumé et un monogramme coloré par défaut.',
+      en: 'No product is written in the component: a product declared later in the catalog shows with its name, summary and a coloured monogram by default.',
+    },
+    footer: { fr: 'Pied du panneau', en: 'Panel footer' },
+    footerBody: {
+      fr: 'Le pied est fourni par l’hôte (`footer`) : offre en cours, lien « Gérer l’abonnement ». Le composant n’y met rien lui-même, et le masque pendant le chargement. Les états attendus (`active`, `pending`, `not_managed`…) sont ceux de la clé `products` de `GET /me/entitlements` de l’API Dudalo.',
+      en: 'The footer comes from the host (`footer`): current plan, “Manage the subscription” link. The component puts nothing there itself, and hides it while loading. The expected states (`active`, `pending`, `not_managed`…) are those of the `products` key of the Dudalo API’s `GET /me/entitlements`.',
+    },
+    a11yBody: {
+      fr: 'Le bouton porte un nom accessible. Le panneau est un dialogue au focus piégé, fermé par Échap. Un produit ouvrable est un lien, ou un bouton quand l’hôte passe `onSelectProduct` ; un produit grisé est du texte, jamais un contrôle désactivé. Le chargement est annoncé par une zone `role="status"` au texte masqué, l’erreur par `role="alert"`, l’absence de résultat par une zone `role="status"`.',
+      en: 'The button has an accessible name. The panel is a dialog with trapped focus, closed with Escape. An openable product is a link, or a button when the host passes `onSelectProduct`; a greyed product is text, never a disabled control. Loading is announced by a `role="status"` region with hidden text, the error by `role="alert"`, an empty search by a `role="status"` region.',
+    },
+    doFilter: {
+      fr: 'Filtrer les produits à venir côté API : le composant ne peut pas cacher ce qu’il reçoit.',
+      en: 'Filter upcoming products on the API side: the component cannot hide what it receives.',
+    },
+    doLabels: {
+      fr: 'Passer les textes de l’application via `labels`.',
+      en: 'Pass the application’s texts through `labels`.',
+    },
+    dontList: {
+      fr: 'Écrire une liste de produits en dur dans l’hôte.',
+      en: 'Hard-code a list of products in the host.',
+    },
+    dontPay: {
+      fr: 'Ajouter un bouton de paiement ou un prix : le lanceur lit l’état, il n’encaisse rien.',
+      en: 'Add a pay button or a price: the launcher reads the state, it collects nothing.',
+    },
+  },
   skeleton: {
     title: { fr: 'Skeleton', en: 'Skeleton' },
     intro: {

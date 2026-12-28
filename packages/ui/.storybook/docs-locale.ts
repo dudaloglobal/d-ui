@@ -1,3 +1,4 @@
+import { defaultLabels } from '../src/components/ProductLauncher/productLauncherLabels';
 import type { SortableMove } from '../src/components/Sortable/sortableMessages';
 
 export type DocsLocale = 'fr' | 'en';
@@ -18,6 +19,17 @@ export function localeFromSearch(search = window.location.search): DocsLocale {
 
 /** Sidebar / canvas story titles. Source names stay French; English via Langue. */
 export const storyNameEn: Record<string, string> = {
+  Administrateur: 'Administrator',
+  Membre: 'Member',
+  Erreur: 'Error',
+  'Erreur avec réessai': 'Error with retry',
+  'Liste vide': 'Empty list',
+  'Sans adresse': 'Without address',
+  'Plus de produits': 'More products',
+  'Mise en place et pannes': 'Set-up and failures',
+  'Produit inconnu du code': 'Product unknown to the code',
+  'Paiement attendu': 'Payment awaited',
+  'Établissement fermé': 'Institution closed',
   'Par défaut': 'Default',
   'Forte emphase': 'High emphasis',
   'Emphase moyenne': 'Medium emphasis',
@@ -60,6 +72,21 @@ export const storyNameEn: Record<string, string> = {
   'Passé et futur': 'Past and future',
   Contrôlé: 'Controlled',
   Placement: 'Placement',
+  'Membre, produits non inclus': 'Member, products not included',
+  'Ajouter un produit': 'Add a product',
+  'Recherche sans résultat': 'Search with no result',
+  'Plus de produits, déplié': 'More products, expanded',
+  'Noms longs': 'Long names',
+  'Recherche avec résultat': 'Search with a result',
+  'Placement vers le haut': 'Placement upwards',
+  'Adresse et gestionnaire': 'Address and handler',
+  'Erreur, administrateur': 'Error, administrator',
+  'Textes partiels': 'Partial labels',
+  'Avec un pied': 'With a footer',
+  'Chargement avec un pied': 'Loading with a footer',
+  'Mise en place, membre': 'Set-up, member',
+  'Établissement fermé, membre': 'Institution closed, member',
+  'Au repos': 'At rest',
   Collision: 'Collision',
   Portail: 'Portal',
   'Sans piège de focus': 'Without focus trap',
@@ -1789,6 +1816,54 @@ export type LoadingDocsCopy = typeof loadingFr;
 
 export function loadingCopy(locale: DocsLocale): LoadingDocsCopy {
   return locale === 'en' ? loadingEn : loadingFr;
+}
+
+const productLauncherFr = {
+  trigger: 'Produits Dudalo',
+  search: 'Rechercher un produit Dudalo',
+  noResult: 'Aucun produit trouvé.',
+  more: 'Plus de produits',
+  less: 'Moins de produits',
+  add: 'Ajouter à votre établissement',
+  notIncluded: 'Non inclus dans votre établissement',
+  memberHint: 'Pour ajouter un produit, contactez votre administrateur.',
+  paymentPending: 'Un paiement est attendu.',
+  empty: 'Aucun produit à afficher.',
+  error: 'Les produits n’ont pas pu être chargés.',
+  retry: 'Réessayer',
+  loading: 'Chargement des produits',
+  reasonAdmin: {
+    pending: 'Mise en place en cours',
+    failed: 'À vérifier, contactez l’équipe Dudalo',
+    suspended: 'Suspendu',
+    closed: 'Fermé',
+    establishmentClosed: 'Établissement fermé',
+  },
+  reasonMember: {
+    pending: 'En cours de mise en place',
+    failed: 'Indisponible, voyez votre administrateur',
+    suspended: 'Indisponible, voyez votre administrateur',
+    closed: 'Indisponible, voyez votre administrateur',
+    establishmentClosed: 'Indisponible, voyez votre administrateur',
+  },
+  footer: 'Offre Starter · active',
+  manage: 'Gérer l’abonnement',
+  open: 'Ouvrir la liste',
+  close: 'Fermer la liste',
+};
+
+const productLauncherEn = {
+  ...defaultLabels,
+  footer: 'Starter plan · active',
+  manage: 'Manage the subscription',
+  open: 'Open the list',
+  close: 'Close the list',
+};
+
+export type ProductLauncherDocsCopy = typeof productLauncherFr;
+
+export function productLauncherCopy(locale: DocsLocale): ProductLauncherDocsCopy {
+  return locale === 'en' ? productLauncherEn : productLauncherFr;
 }
 
 const navbarFr = {

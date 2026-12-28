@@ -1,0 +1,145 @@
+import { Meta, Canvas, ArgTypes } from '@storybook/addon-docs/blocks';
+import { H2, H3, P, Ul } from '../../../.storybook/docs-i18n';
+import * as ProductLauncherStories from './ProductLauncher.stories';
+
+<Meta of={ProductLauncherStories} />
+
+# ProductLauncher
+
+<P k="productLauncher.intro" />
+
+<P k="chrome.examplesFollow" />
+
+<Canvas of={ProductLauncherStories.Default} />
+
+<H2 k="productLauncher.roles" />
+
+<P k="productLauncher.rolesBody" />
+
+<Canvas of={ProductLauncherStories.Member} />
+
+<H2 k="productLauncher.add" />
+
+<P k="productLauncher.addBody" />
+
+<Canvas of={ProductLauncherStories.Admin} />
+
+<Canvas of={ProductLauncherStories.MemberNotIncluded} />
+
+<H2 k="productLauncher.search" />
+
+<P k="productLauncher.searchBody" />
+
+<Canvas of={ProductLauncherStories.SearchFinds} />
+
+<Canvas of={ProductLauncherStories.SearchNoResult} />
+
+<H2 k="productLauncher.more" />
+
+<P k="productLauncher.moreBody" />
+
+<Canvas of={ProductLauncherStories.MoreProducts} />
+
+<Canvas of={ProductLauncherStories.MoreProductsExpanded} />
+
+<Canvas of={ProductLauncherStories.LongNames} />
+
+<H2 k="productLauncher.states" />
+
+<P k="productLauncher.statesBody" />
+
+<Canvas of={ProductLauncherStories.SetUpAndFailures} />
+
+<Canvas of={ProductLauncherStories.SetUpMember} />
+
+<Canvas of={ProductLauncherStories.PaymentPending} />
+
+<Canvas of={ProductLauncherStories.EstablishmentClosed} />
+
+<Canvas of={ProductLauncherStories.EstablishmentClosedMember} />
+
+<H2 k="productLauncher.unknown" />
+
+<P k="productLauncher.unknownBody" />
+
+<Canvas of={ProductLauncherStories.UnknownProduct} />
+
+<H2 k="productLauncher.texts" />
+
+<P k="productLauncher.textsBody" />
+
+<Canvas of={ProductLauncherStories.PartialLabels} />
+
+<H2 k="productLauncher.openProduct" />
+
+<P k="productLauncher.openProductBody" />
+
+<Canvas of={ProductLauncherStories.WithoutAddress} />
+
+<Canvas of={ProductLauncherStories.LinkWins} />
+
+<H2 k="productLauncher.opening" />
+
+<P k="productLauncher.openingBody" />
+
+<Canvas of={ProductLauncherStories.AtRest} />
+
+<Canvas of={ProductLauncherStories.Controlled} />
+
+<Canvas of={ProductLauncherStories.Placement} />
+
+<Canvas of={ProductLauncherStories.PlacementTop} />
+
+<H2 k="productLauncher.footer" />
+
+<P k="productLauncher.footerBody" />
+
+<Canvas of={ProductLauncherStories.WithFooter} />
+
+<Canvas of={ProductLauncherStories.LoadingWithFooter} />
+
+<H2 k="chrome.specialStates" />
+
+<Canvas of={ProductLauncherStories.Loading} />
+
+<Canvas of={ProductLauncherStories.ErrorState} />
+
+<Canvas of={ProductLauncherStories.ErrorAdmin} />
+
+<Canvas of={ProductLauncherStories.ErrorWithRetry} />
+
+<Canvas of={ProductLauncherStories.EmptyList} />
+
+<H2 k="chrome.accessibility" />
+
+<P k="productLauncher.a11yBody" />
+
+<H3 k="chrome.do" />
+
+<Ul items={['productLauncher.doFilter', 'productLauncher.doLabels']} />
+
+<H3 k="chrome.dont" />
+
+<Ul items={['productLauncher.dontList', 'productLauncher.dontPay']} />
+
+<H2 k="chrome.properties" />
+
+<ArgTypes
+  of={ProductLauncherStories.Default}
+  include={[
+    'products',
+    'audience',
+    'loading',
+    'error',
+    'establishmentClosed',
+    'paymentPending',
+    'footer',
+    'onSelectProduct',
+    'onRetry',
+    'labels',
+    'placement',
+    'open',
+    'defaultOpen',
+    'onOpenChange',
+  ]}
+/>

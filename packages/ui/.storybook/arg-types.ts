@@ -2017,3 +2017,54 @@ export const calendarEventArgTypes = {
   },
   className: classNameArgType,
 };
+
+export const productLauncherArgTypes = {
+  products: {
+    description:
+      'Produits reçus de l’API, déjà filtrés côté serveur : `key`, `name`, `summary`, `status`, `included`, `href`. Le composant ne connaît aucun produit.',
+  },
+  audience: {
+    control: 'inline-radio' as const,
+    options: ['admin', 'member'],
+    description:
+      'Vue de l’utilisateur. `member` renvoie vers l’administrateur et ne lit jamais le paiement. Défaut : `member`.',
+  },
+  loading: {
+    description: 'Squelette de la même forme que l’état final. Défaut : `false`.',
+  },
+  error: {
+    description:
+      'API injoignable ou refus : un message simple, jamais de détail technique. Défaut : `false`.',
+  },
+  establishmentClosed: {
+    description: 'Établissement fermé : tout est grisé et inerte. Défaut : `false`.',
+  },
+  paymentPending: {
+    description:
+      'Bandeau « paiement attendu », pour `admin` seulement. Défaut : `false`.',
+  },
+  footer: {
+    description: 'Pied du panneau fourni par l’hôte (offre, lien d’abonnement).',
+  },
+  onSelectProduct: {
+    description: 'Ouverture d’un produit sans `href` (sinon le produit est un lien).',
+  },
+  onRetry: { description: 'Affiche « Réessayer » dans l’état d’erreur.' },
+  placement: {
+    control: 'select' as const,
+    options: ['bottom-end', 'bottom-start', 'bottom', 'top-end', 'top-start', 'top'],
+    description: 'Côté préféré du panneau. Défaut : `bottom-end`.',
+  },
+  open: { description: 'Contrôle l’ouverture depuis l’hôte, avec `onOpenChange`.' },
+  defaultOpen: {
+    description:
+      'Panneau ouvert dès l’arrivée, sans contrôle de l’hôte. Défaut : `false`.',
+  },
+  onOpenChange: {
+    description: 'Reçoit `true` ou `false` à chaque ouverture ou fermeture.',
+  },
+  labels: {
+    description:
+      'Textes affichés. Repli en anglais pour tout texte non fourni : l’hôte passe les siens.',
+  },
+};

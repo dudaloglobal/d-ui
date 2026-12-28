@@ -1,0 +1,105 @@
+import { UI_COLORS, type UiColor } from '../../lib/uiScale';
+
+/**
+ * Où en est un produit chez l'établissement. Valeurs de `status` rendues par
+ * l'API (`GET /me/entitlements`, clé `products`). Une valeur inconnue du
+ * composant est traitée comme « indisponible » : jamais comme ouverte.
+ */
+export type ProductLauncherStatus =
+  | 'active'
+  | 'provisioning'
+  | 'pending'
+  | 'awaiting_commission'
+  | 'suspended'
+  | 'failed'
+  | 'closed'
+  | 'not_declared'
+  | 'not_managed';
+
+export type ProductLauncherProduct = {
+  /** Clé stable du produit, déclarée au catalogue de l'API. */
+  key: string;
+  /** Nom lu au catalogue : le composant ne connaît aucun nom de produit. */
+  name: string;
+  /** Résumé lu au catalogue ; sert aussi à la recherche. */
+  summary?: string;
+  status: ProductLauncherStatus | (string & {});
+  /** Le produit est dans les droits de l'établissement. */
+  included: boolean;
+  /** Adresse d'ouverture, fournie par l'application hôte. */
+  href?: string;
+};
+
+/** `unavailable` : visible, grisé, avec la raison. `hidden` : jamais affiché. */
+export type ProductLauncherSection = 'open' | 'add' | 'unavailable' | 'hidden';
+
+export type ProductLauncherReason =
+  'pending' | 'failed' | 'suspended' | 'closed' | 'establishmentClosed';
+
+export type ProductLauncherEntry = {
+  product: ProductLauncherProduct;
+  section: ProductLauncherSection;
+  reason?: ProductLauncherReason;
+};
+
+const PENDING = new Set(['provisioning', 'pending', 'awaiting_commission']);
+
+/**
+ * Range un produit dans une section. Un seul endroit décide : l'état reçu de
+ * l'API, rien d'autre. Le composant ne présume jamais qu'un produit est
+ * ouvert.
+ */
+export function classifyProduct(
+  product: ProductLauncherProduct,
+  establishmentClosed: boolean,
+): ProductLauncherEntry {
+  const { status, included } = product;
+
+  // Déclaré, rien n'est mis en place : ne se montre jamais comme actif.
+  if (status === 'not_managed') return { product, section: 'hidden' };
+  if (establishmentClosed) {
+    return { product, section: 'unavailable', reason: 'establishmentClosed' };
+  }
+  if (!included && (status === 'not_declared' || status === 'active')) {
+    return { product, section: 'add' };
+  }
+  // Une offre qui ne dit pas sa composition ouvre tout sans rien déclarer :
+  // `included` vrai avec `not_declared` est donc ouvert.
+  if (status === 'active' || status === 'not_declared')
+    return { product, section: 'open' };
+  if (PENDING.has(status)) return { product, section: 'unavailable', reason: 'pending' };
+  if (status === 'failed') return { product, section: 'unavailable', reason: 'failed' };
+  if (status === 'suspended')
+    return { product, section: 'unavailable', reason: 'suspended' };
+  return { product, section: 'unavailable', reason: 'closed' };
+}
+
+/** Minuscules, sans accents : « Etudiants » trouve « Étudiants ». */
+function normalizeSearch(value: string): string {
+  return value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
+}
+
+export function matchesSearch(product: ProductLauncherProduct, query: string): boolean {
+  const needle = normalizeSearch(query);
+  if (needle === '') return true;
+  return normalizeSearch(`${product.name} ${product.summary ?? ''}`).includes(needle);
+}
+
+const MONOGRAM_COLORS: readonly UiColor[] = UI_COLORS.filter(
+  (color) => color !== 'neutral',
+);
+
+/**
+ * Teinte stable déduite de la clé : un produit inconnu du code a toujours la
+ * même couleur, sans table de produits.
+ */
+export function colorForKey(key: string): UiColor {
+  let hash = 0;
+  for (const char of key) hash = (hash * 31 + char.codePointAt(0)!) >>> 0;
+  return MONOGRAM_COLORS[hash % MONOGRAM_COLORS.length]!;
+}
+
+export function monogram(name: string): string {
+  const [first] = [...name.trim()];
+  return first ? first.toLocaleUpperCase() : '?';
+}
