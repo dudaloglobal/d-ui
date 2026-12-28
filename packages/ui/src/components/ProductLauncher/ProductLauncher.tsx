@@ -161,7 +161,9 @@ function Tile({
       <span className={cx('font-medium break-words', muted && 'text-fg-muted')}>
         {product.name}
       </span>
-      {product.summary ? <span className="sr-only">{product.summary}</span> : null}
+      {product.summary ? (
+        <span className="d-ui-visually-hidden">{product.summary}</span>
+      ) : null}
       {caption ? (
         <span className="text-fg-muted text-xs leading-tight break-words">{caption}</span>
       ) : null}

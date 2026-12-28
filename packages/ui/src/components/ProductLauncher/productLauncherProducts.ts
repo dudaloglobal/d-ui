@@ -60,13 +60,13 @@ export function classifyProduct(
   if (establishmentClosed) {
     return { product, section: 'unavailable', reason: 'establishmentClosed' };
   }
-  if (!included && (status === 'not_declared' || status === 'active')) {
+  // `not_declared` : l'API ne met rien en place sans déclaration, même pour une
+  // offre non composée. Le produit n'est donc jamais ouvert, `included` ou non :
+  // il reste à ajouter, jamais un lien mort.
+  if (status === 'not_declared' || (!included && status === 'active')) {
     return { product, section: 'add' };
   }
-  // Une offre qui ne dit pas sa composition ouvre tout sans rien déclarer :
-  // `included` vrai avec `not_declared` est donc ouvert.
-  if (status === 'active' || status === 'not_declared')
-    return { product, section: 'open' };
+  if (status === 'active') return { product, section: 'open' };
   if (PENDING.has(status)) return { product, section: 'unavailable', reason: 'pending' };
   if (status === 'failed') return { product, section: 'unavailable', reason: 'failed' };
   if (status === 'suspended')

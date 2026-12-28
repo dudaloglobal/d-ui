@@ -1372,8 +1372,8 @@ export const docsCopy = {
     },
     add: { fr: 'Ajouter un produit', en: 'Add a product' },
     addBody: {
-      fr: 'Un produit que l’établissement n’a pas encore souscrit est rangé sous « Ajouter à votre établissement » pour l’administrateur, et sous « Non inclus dans votre établissement » pour un membre, avec un renvoi vers son administrateur. Le composant n’a aucun bouton de paiement.',
-      en: 'A product the institution has not subscribed to yet is listed under “Add to your institution” for the administrator, and under “Not included in your institution” for a member, with a pointer to their administrator. The component has no pay button.',
+      fr: 'Un produit que l’établissement n’a pas encore souscrit, ou qui n’est pas déclaré (`not_declared`, même dans une offre non composée : l’API ne met rien en place sans déclaration), est rangé sous « Ajouter à votre établissement » pour l’administrateur, et sous « Non inclus dans votre établissement » pour un membre, avec un renvoi vers son administrateur. Le composant n’a aucun bouton de paiement.',
+      en: 'A product the institution has not subscribed to yet, or that is not declared (`not_declared`, even in an offer without composition: the API sets nothing up without a declaration), is listed under “Add to your institution” for the administrator, and under “Not included in your institution” for a member, with a pointer to their administrator. The component has no pay button.',
     },
     search: { fr: 'Recherche', en: 'Search' },
     searchBody: {

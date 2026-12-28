@@ -11,17 +11,17 @@ export const demoProducts: ProductLauncherProduct[] = [
     href: '#lms',
   },
   {
-    key: 'academy',
-    name: 'Dudalo Académie',
-    summary: 'Créez et vendez vos cours en ligne.',
+    key: 'studio',
+    name: 'Studio Aurore',
+    summary: 'Créez et publiez vos contenus.',
     status: 'active',
     included: true,
-    href: '#academy',
+    href: '#studio',
   },
   {
-    key: 'agents',
-    name: 'Dudalo Agents',
-    summary: 'Des assistants pour votre équipe.',
+    key: 'compass',
+    name: 'Boussole',
+    summary: 'Un outil de plus pour votre équipe.',
     status: 'not_declared',
     included: false,
   },
@@ -41,9 +41,9 @@ export const manyProducts: ProductLauncherProduct[] = [
 
 export const setUpProducts: ProductLauncherProduct[] = [
   { key: 'lms', name: 'Dudalo LMS', status: 'pending', included: true },
-  { key: 'academy', name: 'Dudalo Académie', status: 'failed', included: true },
-  { key: 'meet', name: 'Dudalo Meet', status: 'suspended', included: true },
-  { key: 'agents', name: 'Dudalo Agents', status: 'closed', included: true },
+  { key: 'studio', name: 'Studio Aurore', status: 'failed', included: true },
+  { key: 'forum', name: 'Forum Lumen', status: 'suspended', included: true },
+  { key: 'compass', name: 'Boussole', status: 'closed', included: true },
 ];
 
 export const unknownProducts: ProductLauncherProduct[] = [
@@ -83,7 +83,7 @@ export const longNamesProducts: ProductLauncherProduct[] = [
     href: '#evaluations',
   },
   {
-    key: 'agents',
+    key: 'assistants',
     name: 'Assistants intelligents pour toute votre équipe',
     status: 'failed',
     included: true,

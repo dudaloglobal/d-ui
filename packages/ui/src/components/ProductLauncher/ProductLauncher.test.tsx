@@ -19,9 +19,9 @@ const lms: ProductLauncherProduct = {
   included: true,
   href: '/lms',
 };
-const agents: ProductLauncherProduct = {
-  key: 'agents',
-  name: 'Dudalo Agents',
+const compass: ProductLauncherProduct = {
+  key: 'compass',
+  name: 'Boussole',
   summary: 'Des assistants pour votre équipe',
   status: 'not_declared',
   included: false,
@@ -29,7 +29,7 @@ const agents: ProductLauncherProduct = {
 
 function open(props: Partial<ProductLauncherProps> = {}) {
   const view = render(
-    <ProductLauncher products={[lms, agents]} defaultOpen {...props} />,
+    <ProductLauncher products={[lms, compass]} defaultOpen {...props} />,
   );
   return {
     ...view,
@@ -153,15 +153,19 @@ describe('ProductLauncher', () => {
       ).not.toBeInTheDocument();
     });
 
-    it('not declared but included (offer without composition): open, nothing greyed', () => {
-      open({ products: [{ ...lms, status: 'not_declared', included: true }] });
-      expect(screen.getByRole('link', { name: /Dudalo LMS/ })).toBeVisible();
-      expect(screen.queryByText('Add to your institution')).not.toBeInTheDocument();
+    it('not declared but included (offer without composition): never open, under "Add"', () => {
+      open({
+        products: [{ ...lms, status: 'not_declared', included: true }],
+        audience: 'admin',
+      });
+      expect(screen.queryByRole('link', { name: /Dudalo LMS/ })).not.toBeInTheDocument();
+      const section = screen.getByRole('region', { name: 'Add to your institution' });
+      expect(within(section).getByText('Dudalo LMS')).toBeVisible();
     });
 
     it('not managed: never shown, not even as greyed', () => {
-      open({ products: [lms, { ...agents, status: 'not_managed' }] });
-      expect(screen.queryByText('Dudalo Agents')).not.toBeInTheDocument();
+      open({ products: [lms, { ...compass, status: 'not_managed' }] });
+      expect(screen.queryByText('Boussole')).not.toBeInTheDocument();
     });
 
     it('not subscribed, admin: under "Add", with no button', () => {
@@ -173,7 +177,7 @@ describe('ProductLauncher', () => {
           name: 'Add to your institution',
         }),
       ).toBeVisible();
-      expect(within(section).getByText('Dudalo Agents')).toBeVisible();
+      expect(within(section).getByText('Boussole')).toBeVisible();
       expect(within(section).queryByRole('button')).not.toBeInTheDocument();
       expect(within(section).queryByRole('link')).not.toBeInTheDocument();
     });
@@ -183,7 +187,7 @@ describe('ProductLauncher', () => {
       const section = screen.getByRole('region', {
         name: 'Not included in your institution',
       });
-      expect(within(section).getByText('Dudalo Agents')).toBeVisible();
+      expect(within(section).getByText('Boussole')).toBeVisible();
       expect(
         screen.getByText('To add a product, contact your administrator.'),
       ).toBeVisible();
@@ -367,8 +371,8 @@ describe('productLauncherProducts', () => {
   });
 
   it('gives a stable colour to a key, and a monogram to a name', () => {
-    expect(colorForKey('agents')).toBe(colorForKey('agents'));
-    expect(colorForKey('agents')).not.toBe('neutral');
+    expect(colorForKey('compass')).toBe(colorForKey('compass'));
+    expect(colorForKey('compass')).not.toBe('neutral');
     expect(monogram('  éclair')).toBe('É');
     expect(monogram('   ')).toBe('?');
   });
