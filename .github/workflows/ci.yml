@@ -40,3 +40,14 @@ jobs:
       - name: Dry-run pack
         run: npm pack --dry-run --workspace @dudaloglobal/d-ui
       - run: bun run build-storybook
+      # DS4 : garde-fou des anneaux et du focus clavier visibles en sombre.
+      # On ne lance que `e2e/dark-rings.spec.ts` : le reste de la suite e2e
+      # inclut le smoke Combobox, déjà en échec sur `main` (hors de cette PR).
+      # Playwright reconstruit le Storybook statique sur un port dédié
+      # (playwright.config.ts) pour ne pas masquer un build cassé.
+      - name: Installer Chromium (Playwright)
+        run: bunx playwright install --with-deps chromium
+        working-directory: packages/ui
+      - name: Tests e2e des anneaux sombres (DS4)
+        run: bunx playwright test e2e/dark-rings.spec.ts
+        working-directory: packages/ui

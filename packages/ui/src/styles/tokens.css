@@ -96,9 +96,16 @@
   --d-ui-color-on-info: #06243e;
   --d-ui-color-surface-raised: #1f1f23;
   --d-ui-overlay: rgb(0 0 0 / 0.6);
-  /* Pas d'ombre de carte en sombre : le relief vient de `surface-raised`. */
-  --d-ui-shadow-xs: none;
-  --d-ui-shadow-sm: none;
+  /*
+   * Pas d'ombre de carte en sombre : le relief vient de `surface-raised`.
+   * Valeur `0 0 #0000` (ombre transparente), PAS `none` : ces jetons entrent
+   * dans le `box-shadow` composé de Tailwind 4 (anneaux `ring-*` + ombre). Un
+   * `none` dans cette liste rend toute la déclaration invalide et efface
+   * l'anneau avec l'ombre, donc le contour des champs et le focus clavier en
+   * sombre (DS4). `0 0 #0000` ne dessine rien mais reste une ombre valide.
+   */
+  --d-ui-shadow-xs: 0 0 #0000;
+  --d-ui-shadow-sm: 0 0 #0000;
   --d-ui-shadow-md: 0 8px 24px rgb(0 0 0 / 0.45);
   --d-ui-shadow-lg: 0 16px 48px rgb(0 0 0 / 0.55);
 }
