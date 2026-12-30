@@ -58,6 +58,18 @@ test('sombre : le focus clavier du Button primary reste visible', async ({ page 
   expect(shadow).not.toBe('none');
 });
 
+test('sombre : le focus clavier du Button secondary reste visible', async ({ page }) => {
+  // `secondary` passe par le meme jeton `shadow-xs` que `primary` ; on couvre
+  // la variante a part (critere 5 de DS4 : toutes les variantes de Button).
+  await page.goto(darkStory('components-button--medium-emphasis'));
+  const button = page.getByRole('button').first();
+  await expect(button).toBeVisible();
+  await keyboardFocusFirst(page);
+  await expect(button).toBeFocused();
+  const shadow = await button.evaluate((el) => getComputedStyle(el).boxShadow);
+  expect(shadow).not.toBe('none');
+});
+
 test('sombre : le focus clavier de la Card cliquable reste visible', async ({ page }) => {
   await page.goto(darkStory('components-card--as-button'));
   const card = page.getByRole('button');
